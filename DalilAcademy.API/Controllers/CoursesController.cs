@@ -2,16 +2,14 @@
 using DalilAcademy.Core.Entities;
 using DalilAcademy.Core.Service;
 using Microsoft.AspNetCore.Authorization;
-using DalilAcademy.Core.Exceptions;
 using Microsoft.AspNetCore.Mvc;
-using DalilAcademy.Core.Storage;
 
 namespace DalilAcademy.API.Controllers
 {
     [Route("api/[controller]")] // Route attribute
     [ApiController] // marks the class as an API controller (adds helpful API defaults, like returning 400 errors automatically when input is invalid)
     [Authorize]
-    public class CoursesController(ICourseService courseService, IImageService images) : ControllerBase // Primary Contstructor 
+    public class CoursesController(ICourseService courseService) : ControllerBase // Primary Contstructor 
     {
         [HttpGet]
         [Route("count")]
@@ -110,7 +108,6 @@ namespace DalilAcademy.API.Controllers
         {
             //try
             //{
-
             var created = await courseService.CreateAsync(dto);
             return CreatedAtAction(nameof(GetById), new { id = created.Id }, created);
             //}
@@ -142,18 +139,5 @@ namespace DalilAcademy.API.Controllers
             await courseService.DeleteAsync(id);
             return NoContent();
         }
-
-        [HttpPost]
-        [Route("upload-image")]
-        [Authorize(Roles = Roles.Admin)]
-        [RequestSizeLimit(3 * 1024 * 1024)] // Kestrel rejects bigger requests early (Kestrel exists between the client request and the ASP.NET Core app )
-        public async Task<ActionResult<ImageUploadResponseDto>> UploadImage(IFormFile file)
-        {
-            await using var stream = file.OpenReadStream();
-            var url = await images.SaveCourseImageAsync(stream, file.FileName, file.Length);
-            return Ok(new ImageUploadResponseDto(url));
-        }
-
-        // run the project, then test the API URLs on Postman to check if the code works
     }
 }

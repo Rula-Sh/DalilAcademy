@@ -13,30 +13,63 @@
     </div>
 
     <div class="row">
-      <div class="col-lg-4 col-md-6">
-        <div class="single-feature wow fadeInUp" data-wow-delay=".2s">
-          <div class="icon">
-            <i class="lni lni-vector"></i>
-            <svg
-              width="110"
-              height="72"
-              viewBox="0 0 110 72"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M110 54.7589C110 85.0014 85.3757 66.2583 55 66.2583C24.6243 66.2583 0 85.0014 0 54.7589C0 24.5164 24.6243 0 55 0C85.3757 0 110 24.5164 110 54.7589Z"
-                fill="#EBF4FF"
-              />
-            </svg>
-          </div>
-          <div class="content">
-            <h5>Graphics Design</h5>
-            <p>Short description for the ones who look for something new.</p>
+      @for (course of courses; track course.id) {
+        <div
+          [ngStyle]="getCardStyle(course)"
+          class="col-lg-4 col-md-6"
+          [ngClass]="getCardClass(course)"
+        >
+          <div class="single-feature wow fadeInUp" data-wow-delay=".2s">
+            <div class="icon">
+              <i class="lni lni-vector"></i>
+              <svg
+                width="110"
+                height="72"
+                viewBox="0 0 110 72"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M110 54.7589C110 85.0014 85.3757 66.2583 55 66.2583C24.6243 66.2583 0 85.0014 0 54.7589C0 24.5164 24.6243 0 55 0C85.3757 0 110 24.5164 110 54.7589Z"
+                  fill="#EBF4FF"
+                />
+              </svg>
+            </div>
+            <div class="content">
+              <h5>{{ course.name }}</h5>
+              <p>{{ course.description }}</p>
+              <p>{{ course.price }}</p>
+              @let total = course.price * 1.16;
+              <p>Price after Tax: {{ total }}</p>
+              @if (course.price > 100) {
+                <p>Level: Premium Course</p>
+              } @else if (course.price > 50) {
+                <p>Level: Intermediate Course</p>
+              } @else {
+                <p>Level: Beginner Course</p>
+              }
+              @switch (course.category) {
+                @case ('FS')
+                @case ('Full') {
+                  <p>Category: Full Stack Development</p>
+                }
+                @case ('QA') {
+                  <p>Category: Quality Assurance</p>
+                }
+                @case ('Data') {
+                  <p>Category: Data Science</p>
+                }
+                @default {
+                  <p>Category: General Course</p>
+                }
+              }
+            </div>
           </div>
         </div>
-      </div>
-      <div class="col-lg-4 col-md-6">
+      } @empty {
+        <p>No courses available yet!</p>
+      }
+      <!-- <div class="col-lg-4 col-md-6">
         <div class="single-feature wow fadeInUp" data-wow-delay=".4s">
           <div class="icon">
             <i class="lni lni-pallet"></i>
@@ -150,7 +183,7 @@
             <p>Short description for the ones who look for something new.</p>
           </div>
         </div>
-      </div>
+      </div> -->
     </div>
   </div>
 </section>

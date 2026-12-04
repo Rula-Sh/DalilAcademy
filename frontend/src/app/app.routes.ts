@@ -4,6 +4,7 @@ import { About } from './pages/about/about';
 import { Courses } from './pages/courses/courses';
 import { Home } from './pages/home/home';
 import { NotFound } from './pages/not-found/not-found';
+import { CourseDetails } from './pages/course-details/course-details';
 
 export const routes: Routes = [
   { path: '', component: Home },
@@ -11,5 +12,6 @@ export const routes: Routes = [
   { path: 'contact-us', component: Contact },
   { path: 'about-us', component: About },
   { path: 'courses', component: Courses },
+  { path: 'courses/:id', component: CourseDetails },
   { path: '**', component: NotFound },
 ];

@@ -1,8 +1,8 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { Header } from './pages/header/header';
-import { Footer } from './pages/footer/footer';
-import { Feature } from './pages/feature/feature';
+import { Header } from './layout/header/header';
+import { Footer } from './layout/footer/footer';
+import { Courses } from './pages/courses/courses';
 import { About } from './pages/about/about';
 import { Pricing } from './pages/pricing/pricing';
 import { Contact } from './pages/contact/contact';
@@ -14,7 +14,7 @@ import { Clients } from './pages/clients/clients';
     RouterOutlet,
     Header,
     Footer,
-    Feature,
+    Courses,
     About,
     Pricing,
     Contact,

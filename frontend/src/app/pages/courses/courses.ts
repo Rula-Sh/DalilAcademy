@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
 
 interface Course {
   id: number;
@@ -15,6 +16,29 @@ interface Course {
   templateUrl: './courses.html',
 })
 export class Courses {
+  private route = inject(ActivatedRoute);
+  private router = inject(Router);
+
+  private category = this.route.snapshot.queryParamMap.get('category');
+  filterBy(selectedCategory: string) {
+    this.category = selectedCategory;
+
+    this.router.navigate(['/courses'], {
+      queryParams: {
+        category: selectedCategory,
+      },
+    });
+  }
+
+  get filteredCourses(): Course[] {
+    return this.courses.filter((c) => !this.category || c.category == this.category);
+  }
+
+  clearFilter() {
+    this.category = '';
+    this.router.navigate(['/courses']);
+  }
+
   courses: Course[] = [
     {
       id: 1,

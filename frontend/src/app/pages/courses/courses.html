@@ -12,8 +12,13 @@
       </div>
     </div>
 
+    <button (click)="filterBy('FS')">Full Stack</button>
+    <button (click)="filterBy('QA')">Quality Assurance</button>
+    <button (click)="filterBy('data')">Data Science</button>
+    <button (click)="clearFilter()">All Courses</button>
+
     <div class="row">
-      @for (course of courses; track course.id) {
+      @for (course of filteredCourses; track course.id) {
         <div
           [ngStyle]="getCardStyle(course)"
           class="col-lg-4 col-md-6"

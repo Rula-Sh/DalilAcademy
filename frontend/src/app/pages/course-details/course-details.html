@@ -1,1 +1,9 @@
-<p>Course ID: {{ courseId }}</p>
+<div style="padding-top: 100px">
+  <p>Course ID: {{ courseId }}</p>
+  <nav>
+    <button type="button" routerLink="overview">Overview</button>
+    <button type="button" routerLink="lessons">Lessons</button>
+    <button type="button" routerLink="reviews">Reviews</button>
+  </nav>
+  <router-outlet></router-outlet>
+</div>

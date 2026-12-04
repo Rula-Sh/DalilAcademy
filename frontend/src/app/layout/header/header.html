@@ -24,20 +24,29 @@
             <div class="collapse navbar-collapse sub-menu-bar" id="navbarSupportedContent6">
               <ul id="nav6" class="navbar-nav ms-auto">
                 <li class="nav-item">
-                  <a class="page-scroll active" href="#home">Home</a>
+                  <a
+                    class="page-scroll"
+                    routerLink="/"
+                    [routerLinkActiveOptions]="{ exact: true }"
+                    routerLinkActive="active"
+                  >
+                    Home
+                  </a>
                 </li>
                 <li class="nav-item">
-                  <a class="page-scroll" href="#feature">Feature</a>
+                  <a class="page-scroll" routerLink="/courses" routerLinkActive="active">Courses</a>
                 </li>
                 <li class="nav-item">
-                  <a class="page-scroll" href="#about">About</a>
+                  <a class="page-scroll" routerLink="/about-us" routerLinkActive="active">About</a>
                 </li>
 
                 <li class="nav-item">
-                  <a class="page-scroll" href="#pricing">Pricing</a>
+                  <a class="page-scroll" routerLink="/" fragment="pricing">Pricing</a>
                 </li>
                 <li class="nav-item">
-                  <a class="page-scroll" href="#contact">Contact</a>
+                  <a class="page-scroll" routerLink="/contact-us" routerLinkActive="active"
+                    >Contact</a
+                  >
                 </li>
               </ul>
             </div>

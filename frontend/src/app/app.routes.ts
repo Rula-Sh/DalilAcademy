@@ -12,30 +12,8 @@ export const routes: Routes = [
     path: 'courses/:id',
     loadComponent: () =>
       import('./pages/course-details/course-details').then((m) => m.CourseDetails),
-    children: [
-      {
-        path: '',
-        loadComponent: () =>
-          import('./pages/course-details/overview/overview').then((m) => m.Overview),
-        pathMatch: 'full',
-      },
-      {
-        path: 'overview',
-
-        loadComponent: () =>
-          import('./pages/course-details/overview/overview').then((m) => m.Overview),
-      },
-      {
-        path: 'lessons',
-        loadComponent: () =>
-          import('./pages/course-details/lessons/lessons').then((m) => m.Lessons),
-      },
-      {
-        path: 'reviews',
-        loadComponent: () =>
-          import('./pages/course-details/reviews/reviews').then((m) => m.Reviews),
-      },
-    ],
+    loadChildren: () =>
+      import('./pages/course-details/course-details.routes').then((m) => m.courseDetailsRoutes),
   },
   {
     path: 'contact-us',

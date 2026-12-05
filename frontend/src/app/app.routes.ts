@@ -1,42 +1,49 @@
 import { Routes } from '@angular/router';
-import { Contact } from './pages/contact/contact';
-import { About } from './pages/about/about';
-import { Courses } from './pages/courses/courses';
 import { Home } from './pages/home/home';
-import { NotFound } from './pages/not-found/not-found';
-import { CourseDetails } from './pages/course-details/course-details';
-import { Lessons } from './pages/course-details/lessons/lessons';
-import { Overview } from './pages/course-details/overview/overview';
-import { Reviews } from './pages/course-details/reviews/reviews';
 
 export const routes: Routes = [
   { path: '', component: Home },
-  { path: 'home', component: Home },
-  { path: 'contact-us', component: Contact },
-  { path: 'about-us', component: About },
-  { path: 'courses', component: Courses },
+  { path: 'home', component: Home }, // Eagerly loaded: because it's the default landing route. lazy loading it would just add an extra fetch on app startup with no benefit.
+  {
+    path: 'courses',
+    loadComponent: () => import('./pages/courses/courses').then((m) => m.Courses),
+  },
   {
     path: 'courses/:id',
-    component: CourseDetails,
+    loadComponent: () =>
+      import('./pages/course-details/course-details').then((m) => m.CourseDetails),
     children: [
       {
         path: '',
-        component: Overview,
+        loadComponent: () =>
+          import('./pages/course-details/overview/overview').then((m) => m.Overview),
         pathMatch: 'full',
       },
       {
         path: 'overview',
-        component: Overview,
+
+        loadComponent: () =>
+          import('./pages/course-details/overview/overview').then((m) => m.Overview),
       },
       {
         path: 'lessons',
-        component: Lessons,
+        loadComponent: () =>
+          import('./pages/course-details/lessons/lessons').then((m) => m.Lessons),
       },
       {
         path: 'reviews',
-        component: Reviews,
+        loadComponent: () =>
+          import('./pages/course-details/reviews/reviews').then((m) => m.Reviews),
       },
     ],
   },
-  { path: '**', component: NotFound },
+  {
+    path: 'contact-us',
+    loadComponent: () => import('./pages/contact/contact').then((m) => m.Contact),
+  },
+  { path: 'about-us', loadComponent: () => import('./pages/about/about').then((m) => m.About) },
+  {
+    path: '**',
+    loadComponent: () => import('./pages/not-found/not-found').then((m) => m.NotFound),
+  },
 ];

@@ -40,7 +40,9 @@
                 />
               </svg>
             </div>
-            <a [routerLink]="['/courses', course.id]">View Details</a>
+            <!-- <a [routerLink]="['/courses', course.id]">View Details</a> -->
+            <!-- or using navigateByUrl -->
+            <button (click)="gotToCourseDetails(course.id)">View Details</button>
             <div class="content">
               <h5>{{ course.name }}</h5>
               <p>{{ course.description }}</p>

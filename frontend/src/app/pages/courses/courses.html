@@ -18,7 +18,8 @@
     <button (click)="clearFilter()">All Courses</button>
 
     <div class="row">
-      @for (course of filteredCourses; track course.id) {
+      <!-- Pipes can also be applied on arrays -->
+      @for (course of filteredCourses | slice: 0 : 3; track course.id) {
         <div
           [ngStyle]="getCardStyle(course)"
           class="col-lg-4 col-md-6"
@@ -44,11 +45,22 @@
             <!-- or using navigateByUrl -->
             <button (click)="gotToCourseDetails(course.id)">View Details</button>
             <div class="content">
-              <h5>{{ course.name }}</h5>
-              <p>{{ course.description }}</p>
-              <p>{{ course.price }}</p>
+              <h5>{{ course.name | titlecase }}</h5>
+              <!-- <p>{{ course.description | lowercase | slice: 0 : 24 }}</p> -->
+              <p>{{ course.description | lowercase | truncate:10 }}</p>
+              <!-- <p>This course will start on {{ course.startDate | date }}</p> -->
+              <p>This course will start on {{ course.startDate | date: 'short' }}</p>
+              <button (click)="course.isActive = !course.isActive">Change Status</button>
+              <p>Status: {{ course.isActive | status }}</p>
+              <!-- <p>Status: {{ course | objectStatus }}</p> -->
+              <p>{{ course.price | currency: 'JOD' : 'symbol' : '1.2-2' }}</p>
+              <!-- <p>{{ course.price | currency}}</p>
+              <p>{{ course.price | currency: 'USD': 'code' }}</p>
+              <p>{{ course.price | currency: 'JOD': 'symbol' }}</p> -->
               @let total = course.price * 1.16;
               <p>Price after Tax: {{ total }}</p>
+              <p>Discount: {{ course.discount | percent }}</p>
+              <p>Total Revenue: {{ totalRevenue | number: '1.2-3' }}</p>
               @if (course.price > 100) {
                 <p>Level: Premium Course</p>
               } @else if (course.price > 50) {

@@ -45,11 +45,14 @@
               <div class="col-md-6">
                 <div class="single-input">
                   <input
-                    type="text"
+                    appPhoneOnly
+                    type="tel"
                     id="number"
                     name="number"
                     class="form-input"
                     placeholder="Number"
+                    maxlength="10"
+                    pattern="[0-9]{10}"
                   />
                   <i class="lni lni-phone"></i>
                 </div>

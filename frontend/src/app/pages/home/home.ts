@@ -1,6 +1,6 @@
 import { Component } from '@angular/core';
-import { Hero } from '../hero/hero';
-import { Pricing } from '../pricing/pricing';
+import { Hero } from './hero/hero';
+import { Pricing } from './pricing/pricing';
 
 @Component({
   imports: [Hero, Pricing],

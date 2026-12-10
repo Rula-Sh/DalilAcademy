@@ -9,7 +9,7 @@ export class RestrictInput {
     if (event.ctrlKey || event.metaKey) return; // allow Ctrl / Cmd shortcuts
 
     const inputValid = /^[a-zA-Z0-9@!.,\-_]$/.test(event.key);
-    const allowedKeys = ['Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'Home', 'End'];
+    const allowedKeys = ['Backspace', 'Delete', 'ArrowLeft', 'ArrowRight', 'Home', 'End', 'Tab'];
 
     console.log(event.key, inputValid);
 
@@ -20,7 +20,7 @@ export class RestrictInput {
 
   @HostListener('paste', ['$event'])
   onPaste(event: ClipboardEvent) {
-    event.preventDefault(); // prevent pasting
+    event.preventDefault();
 
     const pastedText = event.clipboardData?.getData('text') || '';
     const formattedText = pastedText.replace(/[^a-zA-Z0-9@!.,\-_]/g, '');

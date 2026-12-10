@@ -1,0 +1,86 @@
+<button (click)="filterBy('FS')">Full Stack</button>
+<button (click)="filterBy('QA')">Quality Assurance</button>
+<button (click)="filterBy('data')">Data Science</button>
+<button (click)="clearFilter()">All Courses</button>
+
+<div class="row">
+  <!-- Pipes can also be applied on arrays -->
+  @for (course of filteredCourses | slice: 0 : 3; track course.id) {
+    <div
+      [ngStyle]="getCardStyle(course)"
+      class="col-lg-4 col-md-6"
+      [ngClass]="getCardClass(course)"
+    >
+      <div class="single-feature wow fadeInUp" data-wow-delay=".2s">
+        <div class="icon">
+          <i class="lni lni-vector"></i>
+          <svg
+            width="110"
+            height="72"
+            viewBox="0 0 110 72"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M110 54.7589C110 85.0014 85.3757 66.2583 55 66.2583C24.6243 66.2583 0 85.0014 0 54.7589C0 24.5164 24.6243 0 55 0C85.3757 0 110 24.5164 110 54.7589Z"
+              fill="#EBF4FF"
+            />
+          </svg>
+        </div>
+        <!-- <a [routerLink]="['/courses', course.id]">View Details</a> -->
+        <!-- or using navigateByUrl -->
+        <button (click)="gotToCourseDetails(course.id)">View Details</button>
+        <div class="content">
+          <h5>{{ course.name | titlecase }}</h5>
+
+          <p>{{ course.description | lowercase | slice: 0 : 24 }}</p>
+          <p>{{ course.description | lowercase | truncate: 10 }}</p>
+
+          <p>This course will start on {{ course.startDate | date }}</p>
+          <p>This course will start on {{ course.startDate | date: 'short' }}</p>
+
+          <button (click)="course.isActive = !course.isActive">Change Status</button>
+          <p>Status: {{ course.isActive | status }}</p>
+
+          <p>Status: {{ course | objectStatus }}</p>
+
+          <p>{{ course.price | currency: 'JOD' : 'symbol' : '1.2-2' }}</p>
+          <p>{{ course.price | currency }}</p>
+          <p>{{ course.price | currency: 'USD' : 'code' }}</p>
+          <p>{{ course.price | currency: 'JOD' : 'symbol' }}</p>
+
+          @let total = course.price * 1.16;
+          <p>Price after Tax: {{ total }}</p>
+
+          <p>Discount: {{ course.discount | percent }}</p>
+
+          <p>Total Revenue: {{ totalRevenue | number: '1.2-3' }}</p>
+          @if (course.price > 100) {
+            <p>Level: Premium Course</p>
+          } @else if (course.price > 50) {
+            <p>Level: Intermediate Course</p>
+          } @else {
+            <p>Level: Beginner Course</p>
+          }
+          @switch (course.category) {
+            @case ('FS')
+            @case ('Full') {
+              <p>Category: Full Stack Development</p>
+            }
+            @case ('QA') {
+              <p>Category: Quality Assurance</p>
+            }
+            @case ('Data') {
+              <p>Category: Data Science</p>
+            }
+            @default {
+              <p>Category: General Course</p>
+            }
+          }
+        </div>
+      </div>
+    </div>
+  } @empty {
+    <p>No courses available yet!</p>
+  }
+</div>

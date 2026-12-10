@@ -1,8 +1,7 @@
 import { CommonModule, LowerCasePipe } from '@angular/common';
 import { Component, inject } from '@angular/core';
-import { ActivatedRoute, Router /*RouterLink*/ } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { StatusPipe } from '../../shared/pipes/status-pipe';
-import { ObjectStatusPipe } from '../../shared/pipes/object-status-pipe';
 import { TruncatePipe } from '../../shared/pipes/truncate-pipe';
 
 export interface Course {
@@ -18,10 +17,9 @@ export interface Course {
 @Component({
   imports: [
     CommonModule, // CommonModule bundles pipes + directives. Prefer importing specific standalone pipes/directives to stay consistent with the standalone components approach.
-    /*RouterLink,*/
+    RouterLink,
     LowerCasePipe,
     StatusPipe,
-    ObjectStatusPipe,
     TruncatePipe,
   ],
   selector: 'app-courses',

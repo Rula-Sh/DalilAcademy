@@ -1,0 +1,27 @@
+<!-- String Interpolation -->
+<h2>Student Name : {{ stdName }}</h2>
+<p>Course : {{ course }}</p>
+<p>Age : {{ age }}</p>
+<!-- Property Binding -->
+<button [disabled]="isDisabled">Enroll Now</button>
+<img [src]="imgUrl" alt="Academy Logo" width="150" />
+
+<!-- Event Binding -->
+<button (click)="handleCount()">Enroll Now</button>
+<p>Clicked {{ clickCount }}</p>
+
+<!-- Two Way Databinding (import FormsModule to use the Directive ngModel) -->
+<!-- <input type="text" value="{{stdNameInput}}" (change)="oldHandleChange($event)"> -->
+<input type="text" [(ngModel)]="stdNameInput" (ngModelChange)="newHandleChange($event)" />
+<input type="text" [(ngModel)]="emailInput" />
+<input type="number" [(ngModel)]="salaryInput" />
+<p>Student Name : {{ stdNameInput }}</p>
+<p>Course : {{ emailInput }}</p>
+<p>Annual Salary : {{ salaryInput * 12 }}</p>
+
+<button (click)="clear()">Clear</button>
+
+<!-- Template Reference -->
+<h3>Template Reference Variable Example</h3>
+<input #myInput type="text" placeholder="Enter your name" />
+<button (click)="myInput.focus()">Focus Input</button>

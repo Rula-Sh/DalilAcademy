@@ -1,4 +1,4 @@
-import { CommonModule, LowerCasePipe } from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { StatusPipe } from '../../shared/pipes/status-pipe';
@@ -18,7 +18,6 @@ export interface Course {
   imports: [
     CommonModule, // CommonModule bundles pipes + directives. Prefer importing specific standalone pipes/directives to stay consistent with the standalone components approach.
     RouterLink,
-    LowerCasePipe,
     StatusPipe,
     TruncatePipe,
   ],
@@ -29,7 +28,6 @@ export interface Course {
 export class Courses {
   private route = inject(ActivatedRoute);
   private router = inject(Router);
-  totalRevenue: number = 3.56789;
 
   private category = this.route.snapshot.queryParamMap.get('category');
   filterBy(selectedCategory: string) {
@@ -49,10 +47,6 @@ export class Courses {
   clearFilter() {
     this.category = '';
     this.router.navigate(['/courses']);
-  }
-
-  gotToCourseDetails(id: number) {
-    this.router.navigateByUrl(`/courses/${id}`);
   }
 
   courses: Course[] = [

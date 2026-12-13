@@ -16,6 +16,12 @@ export const routes: Routes = [
       import('./pages/course-details/course-details.routes').then((m) => m.courseDetailsRoutes),
   },
   {
+    path: 'admin',
+    loadComponent: () =>
+      import('./pages/admin-dashboard/admin-dashboard').then((m) => m.AdminDashboard),
+    loadChildren: () => import('./pages/admin-dashboard/admin.routes').then((m) => m.adminRoutes),
+  },
+  {
     path: 'contact-us',
     loadComponent: () => import('./pages/contact/contact').then((m) => m.Contact),
   },

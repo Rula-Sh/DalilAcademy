@@ -1,5 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
-import { Course } from '../../pages/courses/courses';
+import { Course } from '../../core/services/course-service';
 
 @Pipe({
   name: 'objectStatus',

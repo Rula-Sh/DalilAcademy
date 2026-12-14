@@ -1,5 +1,5 @@
-import { CommonModule } from '@angular/common';
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
+import { Component, computed, effect, inject, OnInit, PLATFORM_ID, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { StatusPipe } from '../../shared/pipes/status-pipe';
 import { TruncatePipe } from '../../shared/pipes/truncate-pipe';
@@ -90,5 +90,39 @@ export class Courses implements OnInit {
       'background-color': course.price > 50 ? '#fff8e1' : '#f5f5f5',
       'border-left': course.price > 50 ? '5px solid gold' : '3px solid green',
     };
+  }
+
+  // cart = signal<Course[]>([]);
+  cart = signal<Course[]>(this.loadCart());
+  cartCount = computed(() => this.cart().length);
+  cartTotal = computed<number>(() =>
+    this.cart().reduce((total, course) => total + course.price, 0),
+  );
+
+  addToCart(course: Course) {
+    if (!this.cart().includes(course)) this.cart.update((value) => [...value, course]);
+    else console.log('already added the course to cart');
+
+    console.log(this.cart());
+  }
+
+  private readonly STORAGE_KEY = 'shopping_cart';
+  private platformId = inject(PLATFORM_ID);
+  constructor() {
+    effect(() => {
+      // write to localStorage when running in the browser
+      if (isPlatformBrowser(this.platformId)) {
+        localStorage.setItem(this.STORAGE_KEY, JSON.stringify(this.cart()));
+      }
+    });
+  }
+
+  private loadCart(): any[] {
+    // read from localStorage when running in the browser
+    if (isPlatformBrowser(this.platformId)) {
+      const saved = localStorage.getItem(this.STORAGE_KEY);
+      return saved ? JSON.parse(saved) : [];
+    }
+    return [];
   }
 }

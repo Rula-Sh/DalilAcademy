@@ -18,6 +18,8 @@
     <button (click)="clearFilter()">All Courses</button>
 
     <p>Number of Courses: {{ coursesCount() }}</p>
+    <p>in Cart: {{ cartCount() }}</p>
+    <p>Cart Total: {{ cartTotal() | currency: 'JOD' : 'symbol' : '1.2-2' }}</p>
     <div class="row">
       @for (course of filteredCourses(); track course.id) {
         <div
@@ -74,6 +76,7 @@
                   <p>Category: General Course</p>
                 }
               }
+              <button (click)="addToCart(course)">Add to Cart</button>
             </div>
           </div>
         </div>

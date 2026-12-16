@@ -80,6 +80,7 @@ export class Courses implements OnInit {
       startDate: new Date(2026, 11, 20),
       discount: 0.1,
       isActive: true,
+      isFavorite: false,
     });
   }
 
@@ -97,37 +98,78 @@ export class Courses implements OnInit {
     };
   }
 
+  private readonly CART_STORAGE_KEY = 'shopping_cart';
+  private readonly FAVORITES_STORAGE_KEY = 'favoraites';
+  private platformId = inject(PLATFORM_ID);
+
   // cart = signal<Course[]>([]);
   cart = signal<Course[]>(this.loadCart());
   cartCount = computed(() => this.cart().length);
   cartTotal = computed<number>(() =>
     this.cart().reduce((total, course) => total + course.price, 0),
   );
+  favoraites = signal<Course[]>(this.loadFavorites());
+  favoraitesCount = computed(() => this.favoraites().length);
 
-  addToCart(course: Course) {
-    if (!this.cart().includes(course)) this.cart.update((value) => [...value, course]);
-    else console.log('already added the course to cart');
-
-    console.log(this.cart());
-  }
-
-  private readonly STORAGE_KEY = 'shopping_cart';
-  private platformId = inject(PLATFORM_ID);
   constructor() {
     effect(() => {
       // write to localStorage when running in the browser
       if (isPlatformBrowser(this.platformId)) {
-        localStorage.setItem(this.STORAGE_KEY, JSON.stringify(this.cart()));
+        localStorage.setItem(this.CART_STORAGE_KEY, JSON.stringify(this.cart()));
+        localStorage.setItem(this.FAVORITES_STORAGE_KEY, JSON.stringify(this.favoraites()));
       }
     });
   }
 
+  addToCart(course: Course) {
+    if (!course.isActive) {
+      console.log('Cant add course to cart if its no longer active');
+      return;
+    }
+
+    if (!this.cart().includes(course)) this.cart.update((value) => [...value, course]);
+    else console.log('Already added the course to cart');
+
+    console.log(this.cart());
+  }
+  removeFromCart(course: Course) {
+    if (this.cart().includes(course))
+      this.cart.update((value) => value.filter((item) => item.id !== course.id));
+    else console.log('Already removed course from cart');
+    console.log(this.cart());
+  }
   private loadCart(): any[] {
     // read from localStorage when running in the browser
     if (isPlatformBrowser(this.platformId)) {
-      const saved = localStorage.getItem(this.STORAGE_KEY);
+      const saved = localStorage.getItem(this.CART_STORAGE_KEY);
+
       return saved ? JSON.parse(saved) : [];
     }
     return [];
+  }
+  clearCart() {
+    this.cart.update(() => []);
+  }
+
+  toggleFavorite(course: Course) {
+    if (!this.favoraites().includes(course) && !course.isFavorite) {
+      this.favoraites.update((value) => [...value, course]);
+    } else {
+      this.favoraites.update((value) => value.filter((item) => item.id !== course.id));
+    }
+    course.isFavorite = !course.isFavorite;
+
+    console.log(this.favoraites());
+  }
+  private loadFavorites(): any[] {
+    if (isPlatformBrowser(this.platformId)) {
+      const saved = localStorage.getItem(this.FAVORITES_STORAGE_KEY);
+
+      return saved ? JSON.parse(saved) : [];
+    }
+    return [];
+  }
+  clearFavorites() {
+    this.favoraites.update(() => []);
   }
 }

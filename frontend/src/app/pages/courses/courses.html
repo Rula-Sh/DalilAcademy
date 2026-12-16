@@ -3,11 +3,69 @@
     <div class="row justify-content-center">
       <div class="col-xxl-5 col-xl-5 col-lg-7 col-md-8">
         <div class="section-title text-center mb-60">
-          <h3 class="mb-15 wow fadeInUp" data-wow-delay=".2s">Specializing In</h3>
-          <p class="wow fadeInUp" data-wow-delay=".4s">
-            Stop wasting time and money designing and managing a website that doesn’t get results.
-            Happiness guaranteed!
-          </p>
+          <div class="cart-container">
+            <div class="cart-top d-flex justify-content-between mb-3">
+              <div>
+                <i class="bi bi-cart"></i> My Cart
+                @if (cartCount() > 0) {
+                  (<strong>{{ cartCount() }}</strong
+                  >)
+                }
+              </div>
+              <div>Total: {{ cartTotal() | currency }}</div>
+            </div>
+            <div class="cart-body">
+              @for (item of cart(); track item.id) {
+                <div class="cart-item d-flex justify-content-between">
+                  <p class="align-self-center">{{ item.name }} - {{ item.price | currency }}</p>
+                  <button
+                    class="btn btn-outline-danger p-2 pt-1 pb-1"
+                    (click)="removeFromCart(item)"
+                  >
+                    <i class="bi bi-trash fs-5"></i>
+                  </button>
+                </div>
+                <hr />
+              }
+            </div>
+            <div class="cart-bottom d-flex justify-content-end">
+              @if (cart().length > 0) {
+                <button class="btn btn-outline-info" (click)="clearCart()">
+                  <i class="bi bi-eraser-fill"></i> Clear
+                </button>
+              }
+            </div>
+          </div>
+          <div class="favorites-container">
+            <div class="cart-top d-flex justify-content-between mb-3">
+              <div>
+                <i class="bi bi-heart-fill text-danger me-1"></i> My Favorites
+                @if (favoraitesCount() > 0) {
+                  (<strong>{{ favoraitesCount() }}</strong
+                  >)
+                }
+              </div>
+              @if (favoraites().length > 0) {
+                <button class="btn btn-outline-info" (click)="clearFavorites()">
+                  <i class="bi bi-eraser-fill"></i> Clear
+                </button>
+              }
+            </div>
+            <div class="favorites-body">
+              @for (item of favoraites(); track item.id) {
+                <div class="favorites-item d-flex justify-content-between">
+                  <p class="align-self-center">{{ item.name }} - {{ item.price | currency }}</p>
+                  <button
+                    class="btn btn-outline-danger p-2 pt-1 pb-1"
+                    (click)="toggleFavorite(item)"
+                  >
+                    <i class="bi bi-heartbreak"></i>
+                  </button>
+                </div>
+                <hr />
+              }
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -77,6 +135,16 @@
                 }
               }
               <button (click)="addToCart(course)">Add to Cart</button>
+              <br />
+              <button
+                class="fav-btn"
+                [class.active]="course.isFavorite"
+                [attr.aria-pressed]="course.isFavorite"
+                (click)="toggleFavorite(course)"
+              >
+                <i class="bi bi-heart text-danger"></i>
+                <i class="bi bi-heart-fill text-danger"></i>
+              </button>
             </div>
           </div>
         </div>

@@ -5,3 +5,28 @@
 .discount {
   border: 2px solid green;
 }
+
+.cart-container,
+.favorites-container {
+  padding: 30px;
+  border-radius: 20px;
+  background-color: rgb(241, 241, 252);
+  margin-bottom: 30px;
+}
+.favorites-container {
+  background-color: rgb(253, 243, 243);
+}
+
+.fav-btn .bi-heart-fill {
+  display: none;
+}
+
+.fav-btn:hover .bi-heart-fill,
+.fav-btn.active .bi-heart-fill {
+  display: inline-block;
+}
+
+.fav-btn:hover .bi-heart,
+.fav-btn.active .bi-heart {
+  display: none;
+}

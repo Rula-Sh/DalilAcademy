@@ -17,9 +17,7 @@ export const routes: Routes = [
   },
   {
     path: 'admin',
-    loadComponent: () =>
-      import('./pages/admin-dashboard/admin-dashboard').then((m) => m.AdminDashboard),
-    loadChildren: () => import('./pages/admin-dashboard/admin.routes').then((m) => m.adminRoutes),
+    loadChildren: () => import('./pages/admin/admin.routes').then((m) => m.adminRoutes),
   },
   {
     path: 'contact-us',

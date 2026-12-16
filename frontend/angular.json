@@ -31,12 +31,16 @@
               "public/assets/css/LineIcons.2.0.css",
               "public/assets/css/tiny-slider.css",
               "public/assets/css/animate.css",
-              "public/assets/css/lindy-uikit.css"
+              "public/assets/css/lindy-uikit.css",
+              "public/assets/dashboard/css/styles.min.css"
             ],
             "scripts": [
               "public/assets/js/bootstrap-5.0.0-beta1.min.js",
               "public/assets/js/tiny-slider.js",
-              "public/assets/js/wow.min.js"
+              "public/assets/js/wow.min.js",
+              "public/assets/dashboard/js/sidebarmenu.js",
+              "public/assets/dashboard/js/app.min.js",
+              "public/assets/dashboard/js/dashboard.js"
             ],
             "server": "src/main.server.ts",
             "outputMode": "server",

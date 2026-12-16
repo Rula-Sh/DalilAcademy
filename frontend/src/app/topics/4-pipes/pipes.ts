@@ -5,7 +5,7 @@ import { StatusPipe } from '../../shared/pipes/status-pipe';
 import { ObjectStatusPipe } from '../../shared/pipes/object-status-pipe';
 import { TruncatePipe } from '../../shared/pipes/truncate-pipe';
 
-export interface Course {
+export interface Course2 {
   id: number;
   name: string;
   price: number;
@@ -43,7 +43,7 @@ export class Pipes {
     });
   }
 
-  get filteredCourses(): Course[] {
+  get filteredCourses(): Course2[] {
     return this.courses.filter((c) => !this.category || c.category == this.category);
   }
 
@@ -56,7 +56,7 @@ export class Pipes {
     this.router.navigateByUrl(`/courses/${id}`);
   }
 
-  courses: Course[] = [
+  courses: Course2[] = [
     {
       id: 1,
       name: 'API',
@@ -99,14 +99,14 @@ export class Pipes {
     },
   ];
 
-  getCardClass(course: Course) {
+  getCardClass(course: Course2) {
     return {
       premium: course.price > 100,
       discount: course.price <= 50,
     };
   }
 
-  getCardStyle(course: Course) {
+  getCardStyle(course: Course2) {
     return {
       'background-color': course.price > 50 ? '#fff8e1' : '#f5f5f5',
       'border-left': course.price > 50 ? '5px solid gold' : '3px solid green',

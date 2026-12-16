@@ -115,6 +115,16 @@ builder.Services.AddHttpClient<IPaymentGateway, PayPalPaymentGateway>(client =>
     client.BaseAddress = new Uri(payPal!.BaseUrl);
 });
 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAngularApp", policy =>
+    {
+        policy.WithOrigins("http://localhost:4200")
+        .AllowAnyHeader()
+        .AllowAnyMethod();
+    });
+});
+
 // the above code is used to register the services that we need
 var app = builder.Build(); // this line splits the project into two
 // the below code manages the requests order.
@@ -140,6 +150,9 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection(); // converts every http request to https
+
+app.UseRouting();
+app.UseCors("AllowAngularApp");
 
 app.UseStaticFiles(); // allows reading files from wwwroot folder
 

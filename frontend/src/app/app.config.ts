@@ -2,11 +2,14 @@ import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/
 import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { routes } from './app.routes';
 import { provideClientHydration } from '@angular/platform-browser';
+import { provideHttpClient } from '@angular/common/http';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
+    // withInMemoryScrolling enables automatic scrolling to URL hash fragments (like fragment="pricing") when navigating between routes.
     provideRouter(routes, withInMemoryScrolling({ anchorScrolling: 'enabled' })),
+    provideHttpClient(),
     provideClientHydration(),
   ],
 };

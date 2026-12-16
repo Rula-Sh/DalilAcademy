@@ -1,4 +1,6 @@
-import { Service, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { inject, Service, signal } from '@angular/core';
+import { environment } from '../../../environments/environment';
 
 export interface Course {
   id: number;
@@ -12,6 +14,19 @@ export interface Course {
 }
 @Service()
 export class CourseService {
+  private http = inject(HttpClient);
+  private readonly baseUrl = `${environment.apiUrl}/Courses`;
+
+  getAllCourses(page: number = 1, pageSize: number = 10) {
+    // return this.http.get('https://localhost:7020/api/Courses?page=1&pageSize=10'); // adding static url
+    return this.http.get(this.baseUrl, {
+      params: {
+        page: page,
+        pageSize: pageSize,
+      },
+    });
+  }
+
   private courses = signal<Course[]>([
     { id: 1, name: 'API',                 price: 100,    category: 'FS', description: 'Introduction to ASP.Net Core Web API', startDate: new Date(2026, 11, 15), discount: 0.25, isActive: true },
     { id: 2, name: 'Angular',             price: 150,    category: 'FS', description: 'Introduction to Angular TS',           startDate: new Date(2026, 12, 7),  discount: 0.35, isActive: true },

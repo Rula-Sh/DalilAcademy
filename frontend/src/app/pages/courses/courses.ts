@@ -46,6 +46,18 @@ export class Courses implements OnInit {
 
   ngOnInit(): void {
     setTimeout(() => this.addCourse(), 3000);
+
+    this.courseService.getAllCourses().subscribe({
+      next: (data) => {
+        console.log(data);
+      },
+      error: (error: any) => {
+        console.log(error);
+      },
+      complete: () => {
+        console.log('Request Completed!');
+      },
+    });
   }
 
   // computed applies lazy evaluation, it only recalculate when its called. it also uses its cache memory to return the value if the signal did not changes (will not recalculate)

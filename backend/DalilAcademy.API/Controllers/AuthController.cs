@@ -23,7 +23,7 @@ namespace DalilAcademy.API.Controllers
         }
 
         [HttpPost("update-password")]
-        [Authorize]
+        [AllowAnonymous]
         public async Task<ActionResult<LoginResponseDto>> UpdatePassword(UpdatePasswordDto dto) =>
             Ok(await auth.UpdatePasswordAsync(dto));
     }

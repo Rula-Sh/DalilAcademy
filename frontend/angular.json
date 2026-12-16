@@ -34,16 +34,9 @@
               "public/assets/css/lindy-uikit.css",
               "public/assets/dashboard/css/styles.min.css"
             ],
-            "scripts": [
-              "public/assets/js/bootstrap-5.0.0-beta1.min.js",
-              "public/assets/js/tiny-slider.js",
-              "public/assets/js/wow.min.js",
-              "public/assets/dashboard/js/sidebarmenu.js",
-              "public/assets/dashboard/js/app.min.js",
-              "public/assets/dashboard/js/dashboard.js"
-            ],
+            "scripts": [],
             "server": "src/main.server.ts",
-            "outputMode": "server",
+            "outputMode": "static",
             "security": {
               "allowedHosts": []
             },

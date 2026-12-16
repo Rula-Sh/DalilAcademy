@@ -133,6 +133,12 @@ var app = builder.Build(); // this line splits the project into two
 
 app.UseExceptionHandler(); // must be first in the pipeline, to catch errors from everything after it
 
+using (var scope = app.Services.CreateScope())
+{
+    var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+    db.Database.Migrate();  // If the database does not exist, it will be created and all migrations applied
+}
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();

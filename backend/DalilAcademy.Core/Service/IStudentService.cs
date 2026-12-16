@@ -13,5 +13,8 @@ namespace DalilAcademy.Core.Service
         Task<User> RegisterAsync(CreateStudentDto dto, string hashPass);
         Task UpdateAsync(int id, UpdateStudentDto student);
         Task DeleteAsync(int id);
+        Task<List<CourseResponseDto>> GetFavorites(int id);
+        Task UpdateFavorite(int studentId, int courseId, bool toAdd);
+        Task ClearFavorites(int id);
     }
 }

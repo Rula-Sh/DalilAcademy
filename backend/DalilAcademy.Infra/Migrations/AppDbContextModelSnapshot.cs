@@ -46,6 +46,9 @@ namespace DalilAcademy.Infra.Migrations
                         .HasPrecision(10, 2)
                         .HasColumnType("numeric(10,2)");
 
+                    b.Property<int?>("StudentId")
+                        .HasColumnType("integer");
+
                     b.Property<string>("Title")
                         .IsRequired()
                         .HasMaxLength(200)
@@ -54,6 +57,8 @@ namespace DalilAcademy.Infra.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("InstructorId");
+
+                    b.HasIndex("StudentId");
 
                     b.HasIndex("Title")
                         .IsUnique();
@@ -250,6 +255,10 @@ namespace DalilAcademy.Infra.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("DalilAcademy.Core.Entities.Student", null)
+                        .WithMany("Favorites")
+                        .HasForeignKey("StudentId");
+
                     b.Navigation("Instructor");
                 });
 
@@ -323,6 +332,8 @@ namespace DalilAcademy.Infra.Migrations
             modelBuilder.Entity("DalilAcademy.Core.Entities.Student", b =>
                 {
                     b.Navigation("Enrollments");
+
+                    b.Navigation("Favorites");
                 });
 #pragma warning restore 612, 618
         }

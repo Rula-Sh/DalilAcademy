@@ -41,7 +41,7 @@ namespace DalilAcademy.Infra.Repository
         }
         public async Task<Student?> GetByIdAsync(int id)
         {
-            return await db.Students.Include(s => s.User).FirstOrDefaultAsync(s => s.Id == id);
+            return await db.Students.Include(s => s.User).Include(s => s.Enrollments).Include(s => s.Favorites).FirstOrDefaultAsync(s => s.Id == id);
         }
         public async Task<Student?> GetByUserIdAsync(int id)
         {
@@ -85,6 +85,15 @@ namespace DalilAcademy.Infra.Repository
             db.Students.Remove(student);
             await db.SaveChangesAsync();
             return true;
+        }
+        public async Task<List<CourseResponseDto>> GetFavorites(int id)
+        {
+            return await db.Students
+                .Where(s => s.Id == id)
+                .SelectMany(s => s.Favorites)
+                .Select(c => new CourseResponseDto(
+                    c.Id, c.Title, c.Price, c.Capacity, c.Instructor!.FullName, c.ImageUrl))
+                .ToListAsync();
         }
     }
 }

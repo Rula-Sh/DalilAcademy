@@ -11,6 +11,7 @@ namespace DalilAcademy.Infra.Service
     public class StudentService(
             IStudentRepository studentRepository,
             IUserRepository userRepository,
+            ICourseRepository courseRepository,
             IValidator<CreateStudentDto> CreateValidator,
             IValidator<UpdateStudentDto> UpdateValidator
         ) : IStudentService
@@ -77,6 +78,40 @@ namespace DalilAcademy.Infra.Service
         {
             if (!await studentRepository.DeleteAsync(id))
                 throw new NotFoundException($"Student with ID {id} was not found");
+        }
+        public async Task<List<CourseResponseDto>> GetFavorites(int id)
+        {
+            if (id < 1)
+                throw new BadRequestException("Invalid Student ID");
+
+            return await studentRepository.GetFavorites(id);
+        }
+        public async Task UpdateFavorite(int studentId, int courseId, bool toAdd)
+        {
+            if (studentId < 1)
+                throw new BadRequestException("Invalid Student ID");
+            if (courseId < 1)
+                throw new BadRequestException("Invalid Course ID");
+
+            var course = await courseRepository.GetByIdAsync(courseId) ?? throw new NotFoundException($"Course with ID {courseId} was not found");
+            var student = await studentRepository.GetByIdAsync(studentId) ?? throw new NotFoundException($"Student with ID {studentId} was not found");
+
+            if (toAdd)
+                student.Favorites.Add(course);
+            else
+                student.Favorites.Remove(course);
+
+            await studentRepository.UpdateAsync(student);
+        }
+        public async Task ClearFavorites(int id)
+        {
+            if (id < 1)
+                throw new BadRequestException("Invalid Student ID");
+
+            var student = await studentRepository.GetByIdAsync(id) ?? throw new NotFoundException($"Student with ID {id} was not found");
+            student.Favorites.Clear();
+
+            await studentRepository.UpdateAsync(student);
         }
     }
 }

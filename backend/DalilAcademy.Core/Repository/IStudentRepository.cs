@@ -13,5 +13,6 @@ namespace DalilAcademy.Core.Repository
         Task<Student> CreateAsync(Student student);
         Task UpdateAsync(Student student);
         Task<bool> DeleteAsync(int id);
+        Task<List<CourseResponseDto>> GetFavorites(int id);
     }
 }

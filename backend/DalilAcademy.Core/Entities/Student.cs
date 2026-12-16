@@ -9,5 +9,6 @@
         public int UserId { get; set; }
         public required User User { get; set; }
         public List<Enrollment> Enrollments { get; set; } = [];
+        public List<Course> Favorites { get; set; } = [];
     }
 }

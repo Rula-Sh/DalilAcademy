@@ -8,17 +8,19 @@ namespace DalilAcademy.API.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    [Authorize(Roles = Roles.Admin)]
+    [Authorize]
     public class StudentsController(IStudentService studentService, IAuthService authService) : ControllerBase
     {
         [HttpGet]
         [Route("all")]
+        [Authorize(Roles = Roles.Admin)]
         public async Task<ActionResult<List<Student>>> GetAll()
         {
             return Ok(await studentService.GetAllAsync());
         }
 
         [HttpGet]
+        [Authorize(Roles = Roles.Admin)]
         public async Task<ActionResult<PageResult<StudentResponseDto>>> GetAllByPage([FromQuery] int page = 1, [FromQuery] int pageSize = 10)
         {
             page = Math.Max(page, 1);
@@ -38,6 +40,7 @@ namespace DalilAcademy.API.Controllers
 
         [HttpGet]
         [Route("{id:int}")]
+        [Authorize(Roles = Roles.Admin)]
         public async Task<ActionResult<StudentResponseDto>> GetById(int id)
         {
             var student = await studentService.GetByIdAsync(id);
@@ -48,6 +51,7 @@ namespace DalilAcademy.API.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = Roles.Admin)]
         public async Task<ActionResult<StudentResponseDto>> Create(CreateStudentDto dto)
         {
             var created = await authService.RegisterStudentByAdminAsync(dto);
@@ -56,6 +60,7 @@ namespace DalilAcademy.API.Controllers
 
         [HttpPut]
         [Route("{id:int}")]
+        [Authorize(Roles = Roles.Admin)]
         public async Task<ActionResult> Update(int id, UpdateStudentDto student)
         {
             await studentService.UpdateAsync(id, student);
@@ -64,10 +69,37 @@ namespace DalilAcademy.API.Controllers
 
         [HttpDelete]
         [Route("{id:int}")]
+        [Authorize(Roles = Roles.Admin)]
         public async Task<ActionResult> Delete(int id)
         {
             await studentService.DeleteAsync(id);
             return NoContent(); ;
+        }
+
+        [HttpGet]
+        [Route("{id:int}/favorites")]
+        [Authorize(Roles = Roles.Student)]
+        public async Task<ActionResult<PageResult<CourseResponseDto>>> GetFavorites(int id)
+        {
+            return Ok(await studentService.GetFavorites(id));
+        }
+
+        [HttpPost]
+        [Route("{studentId:int}/favorites/{courseId:int}/update")]
+        [Authorize(Roles = Roles.Student)]
+        public async Task<ActionResult<PageResult<CourseResponseDto>>> UpdateFavorite(int studentId, int courseId, bool toAdd)
+        {
+            await studentService.UpdateFavorite(studentId, courseId, toAdd);
+            return NoContent();
+        }
+
+        [HttpPost]
+        [Route("{id:int}/favorites/clear")]
+        [Authorize(Roles = Roles.Student)]
+        public async Task<ActionResult<PageResult<CourseResponseDto>>> ClearFavorites(int id)
+        {
+            await studentService.ClearFavorites(id);
+            return NoContent();
         }
     }
 }

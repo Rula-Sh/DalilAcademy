@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject, OnInit, signal } from '@angular/core';
+import { CourseService } from '../../../core/services/course-service';
+import { CourseDto } from '../../../models/course-dto.model';
 
 @Component({
   imports: [],
@@ -6,4 +8,44 @@ import { Component } from '@angular/core';
   styleUrl: './manage-courses.css',
   templateUrl: './manage-courses.html',
 })
-export class ManageCourses {}
+export class ManageCourses implements OnInit {
+  ngOnInit(): void {
+    this.loadCourses();
+  }
+
+  private courseService = inject(CourseService);
+  courses = signal<CourseDto[]>([]);
+  currentPage = signal(1);
+  pageSize = signal(5);
+  totalCount = signal(0);
+  totalPages = signal(0);
+
+  loadCourses() {
+    this.courseService.getAllCourses(this.currentPage(), this.pageSize()).subscribe({
+      next: (response) => {
+        console.log(response);
+
+        this.courses.set(response.items);
+        this.currentPage.set(response.page);
+        this.totalCount.set(response.totalCount);
+        this.totalPages.set(response.totalPages);
+      },
+      error: (error) => {
+        console.log(error);
+      },
+    });
+  }
+
+  nextPage() {
+    if (this.currentPage() < this.totalPages()) {
+      this.currentPage.update((page) => page + 1);
+      this.loadCourses();
+    }
+  }
+  prevPage() {
+    if (this.currentPage() > 1) {
+      this.currentPage.update((page) => page - 1);
+      this.loadCourses();
+    }
+  }
+}

@@ -1,1 +1,60 @@
 <h4>Manage Courses</h4>
+<div class="card w-100">
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table align-middle text-nowrap mb-0">
+        <thead>
+          <tr class="text-muted fw-semibold">
+            <th scope="col" class="ps-0">Course Name</th>
+            <th scope="col">Price</th>
+            <th scope="col">Instructor Name</th>
+          </tr>
+        </thead>
+        <tbody class="border-top">
+          @for (course of courses(); track course.id) {
+            <tr>
+              <td class="ps-0">
+                <div class="d-flex align-items-center">
+                  <div>
+                    <h6 class="fw-semibold mb-1">{{ course.title }}</h6>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <p class="fs-2 mb-0 text-muted">{{ course.price }}</p>
+              </td>
+              <td>
+                <p class="mb-0 fs-3">{{ course.instructorName }}</p>
+                <!-- <span class="badge fw-semibold py-1 w-85 bg-primary-subtle text-primary">Low</span> -->
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+      <div class="d-flex justify-content-between align-items-center mt-4">
+        <p class="mb-0 text-muted">Total Courses: {{ totalCount() }}</p>
+
+        <div class="d-flex align-items-center gap-3">
+          <button
+            class="btn btn-outline-primary"
+            (click)="prevPage()"
+            [disabled]="currentPage() <= 1"
+          >
+            Previous
+          </button>
+
+          <span>Page {{ currentPage() }} of {{ totalPages() }}</span>
+
+          <button
+            class="btn btn-outline-primary"
+            (click)="nextPage()"
+            [disabled]="currentPage() >= totalPages()"
+          >
+            Next
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

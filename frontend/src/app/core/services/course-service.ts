@@ -1,6 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Service, signal } from '@angular/core';
 import { environment } from '../../../environments/environment';
+import { PaginatedResponse } from '../../models/paginated-response.model';
+import { CourseDto } from '../../models/course-dto.model';
 
 export interface Course {
   id: number;
@@ -20,7 +22,7 @@ export class CourseService {
 
   getAllCourses(page: number = 1, pageSize: number = 10) {
     // return this.http.get('https://localhost:7020/api/Courses?page=1&pageSize=10'); // adding static url
-    return this.http.get(this.baseUrl, {
+    return this.http.get<PaginatedResponse<CourseDto>>(this.baseUrl, {
       params: {
         page: page,
         pageSize: pageSize,

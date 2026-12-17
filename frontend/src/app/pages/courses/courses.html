@@ -1,90 +1,8 @@
 <section id="feature" class="feature-section feature-style-5">
   <div class="container">
-    <div class="row justify-content-center">
-      <div class="col-xxl-5 col-xl-5 col-lg-7 col-md-8">
-        <div class="section-title text-center mb-60">
-          <div class="cart-container">
-            <div class="cart-top d-flex justify-content-between mb-3">
-              <div>
-                <i class="bi bi-cart"></i> My Cart
-                @if (cartCount() > 0) {
-                  (<strong>{{ cartCount() }}</strong
-                  >)
-                }
-              </div>
-              <div>Total: {{ cartTotal() | currency }}</div>
-            </div>
-            <div class="cart-body">
-              @for (item of cart(); track item.id) {
-                <div class="cart-item d-flex justify-content-between">
-                  <p class="align-self-center">{{ item.name }} - {{ item.price | currency }}</p>
-                  <button
-                    class="btn btn-outline-danger p-2 pt-1 pb-1"
-                    (click)="removeFromCart(item)"
-                  >
-                    <i class="bi bi-trash fs-5"></i>
-                  </button>
-                </div>
-                <hr />
-              }
-            </div>
-            <div class="cart-bottom d-flex justify-content-end">
-              @if (cart().length > 0) {
-                <button class="btn btn-outline-info" (click)="clearCart()">
-                  <i class="bi bi-eraser-fill"></i> Clear
-                </button>
-              }
-            </div>
-          </div>
-          <div class="favorites-container">
-            <div class="cart-top d-flex justify-content-between mb-3">
-              <div>
-                <i class="bi bi-heart-fill text-danger me-1"></i> My Favorites
-                @if (favoraitesCount() > 0) {
-                  (<strong>{{ favoraitesCount() }}</strong
-                  >)
-                }
-              </div>
-              @if (favoraites().length > 0) {
-                <button class="btn btn-outline-info" (click)="clearFavorites()">
-                  <i class="bi bi-eraser-fill"></i> Clear
-                </button>
-              }
-            </div>
-            <div class="favorites-body">
-              @for (item of favoraites(); track item.id) {
-                <div class="favorites-item d-flex justify-content-between">
-                  <p class="align-self-center">{{ item.name }} - {{ item.price | currency }}</p>
-                  <button
-                    class="btn btn-outline-danger p-2 pt-1 pb-1"
-                    (click)="toggleFavorite(item)"
-                  >
-                    <i class="bi bi-heartbreak"></i>
-                  </button>
-                </div>
-                <hr />
-              }
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <button (click)="filterBy('FS')">Full Stack</button>
-    <button (click)="filterBy('QA')">Quality Assurance</button>
-    <button (click)="filterBy('data')">Data Science</button>
-    <button (click)="clearFilter()">All Courses</button>
-
-    <p>Number of Courses: {{ coursesCount() }}</p>
-    <p>in Cart: {{ cartCount() }}</p>
-    <p>Cart Total: {{ cartTotal() | currency: 'JOD' : 'symbol' : '1.2-2' }}</p>
     <div class="row">
-      @for (course of filteredCourses(); track course.id) {
-        <div
-          [ngStyle]="getCardStyle(course)"
-          class="col-lg-4 col-md-6"
-          [ngClass]="getCardClass(course)"
-        >
+      @for (course of courses(); track course.id) {
+        <div class="col-lg-4 col-md-6">
           <div class="single-feature wow fadeInUp" data-wow-delay=".2s">
             <div class="icon">
               <i class="lni lni-vector"></i>
@@ -101,49 +19,12 @@
                 />
               </svg>
             </div>
-            <a [routerLink]="['/courses', course.id]">View Details</a>
             <div class="content">
-              <h5>{{ course.name }}</h5>
-              <p>{{ course.description | titlecase | truncate: 30 }}</p>
-              <p>This course will start on {{ course.startDate | date: 'short' }}</p>
-              <button (click)="course.isActive = !course.isActive">Change Status</button>
-              <p>Status: {{ course.isActive | status }}</p>
-              <p>{{ course.price | currency: 'JOD' : 'symbol' : '1.2-2' }}</p>
-              @let total = course.price * 1.16;
-              <p>Price after Tax: {{ total }}</p>
-              <p>Discount: {{ course.discount | percent }}</p>
-              @if (course.price > 100) {
-                <p>Level: Premium Course</p>
-              } @else if (course.price > 50) {
-                <p>Level: Intermediate Course</p>
-              } @else {
-                <p>Level: Beginner Course</p>
-              }
-              @switch (course.category) {
-                @case ('FS')
-                @case ('Full') {
-                  <p>Category: Full Stack Development</p>
-                }
-                @case ('QA') {
-                  <p>Category: Quality Assurance</p>
-                }
-                @case ('Data') {
-                  <p>Category: Data Science</p>
-                }
-                @default {
-                  <p>Category: General Course</p>
-                }
-              }
-              <button (click)="addToCart(course)">Add to Cart</button>
-              <br />
-              <button
-                class="fav-btn"
-                [class.active]="course.isFavorite"
-                [attr.aria-pressed]="course.isFavorite"
-                (click)="toggleFavorite(course)"
-              >
-                <i class="bi bi-heart text-danger"></i>
-                <i class="bi bi-heart-fill text-danger"></i>
+              <h5>{{ course.title }}</h5>
+              <p>Instructor: {{ course.instructorName }}</p>
+              <p>{{ course.price | currency: 'USD' : 'symbol' : '1.2-2' }}</p>
+              <button class="btn btn-primary" (click)="gotToCrouseDetails(course.id)">
+                View Details
               </button>
             </div>
           </div>

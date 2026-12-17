@@ -8,7 +8,8 @@ namespace DalilAcademy.API.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    [Authorize]
+    //[Authorize]
+    // TODO: re-enable once frontend authorization is implemented
     public class StudentsController(IStudentService studentService, IAuthService authService) : ControllerBase
     {
         [HttpGet]
@@ -20,7 +21,8 @@ namespace DalilAcademy.API.Controllers
         }
 
         [HttpGet]
-        [Authorize(Roles = Roles.Admin)]
+        //[Authorize(Roles = Roles.Admin)]
+        // TODO: re-enable once frontend authorization is implemented
         public async Task<ActionResult<PageResult<StudentResponseDto>>> GetAllByPage([FromQuery] int page = 1, [FromQuery] int pageSize = 10)
         {
             page = Math.Max(page, 1);
@@ -30,7 +32,8 @@ namespace DalilAcademy.API.Controllers
 
         [HttpGet]
         [Route("{id:int}/courses")]
-        [Authorize(Roles = $"{Roles.Admin},{Roles.Student}")]
+        // [Authorize(Roles = $"{Roles.Admin},{Roles.Student}")]
+        // TODO: re-enable once frontend authorization is implemented
         public async Task<ActionResult<PageResult<CourseResponseDto>>> GetCoursesInPage(int id, [FromQuery] int page = 1, [FromQuery] int pageSize = 10)
         {
             page = Math.Max(page, 1);
@@ -40,7 +43,8 @@ namespace DalilAcademy.API.Controllers
 
         [HttpGet]
         [Route("{id:int}")]
-        [Authorize(Roles = Roles.Admin)]
+        // [Authorize(Roles = Roles.Admin)]
+        // TODO: re-enable once frontend authorization is implemented
         public async Task<ActionResult<StudentResponseDto>> GetById(int id)
         {
             var student = await studentService.GetByIdAsync(id);
@@ -51,7 +55,8 @@ namespace DalilAcademy.API.Controllers
         }
 
         [HttpPost]
-        [Authorize(Roles = Roles.Admin)]
+        // [Authorize(Roles = Roles.Admin)]
+        // TODO: re-enable once frontend authorization is implemented
         public async Task<ActionResult<StudentResponseDto>> Create(CreateStudentDto dto)
         {
             var created = await authService.RegisterStudentByAdminAsync(dto);
@@ -60,7 +65,8 @@ namespace DalilAcademy.API.Controllers
 
         [HttpPut]
         [Route("{id:int}")]
-        [Authorize(Roles = Roles.Admin)]
+        // [Authorize(Roles = Roles.Admin)]
+        // TODO: re-enable once frontend authorization is implemented
         public async Task<ActionResult> Update(int id, UpdateStudentDto student)
         {
             await studentService.UpdateAsync(id, student);
@@ -69,7 +75,8 @@ namespace DalilAcademy.API.Controllers
 
         [HttpDelete]
         [Route("{id:int}")]
-        [Authorize(Roles = Roles.Admin)]
+        // [Authorize(Roles = Roles.Admin)]
+        // TODO: re-enable once frontend authorization is implemented
         public async Task<ActionResult> Delete(int id)
         {
             await studentService.DeleteAsync(id);
@@ -78,7 +85,8 @@ namespace DalilAcademy.API.Controllers
 
         [HttpGet]
         [Route("{id:int}/favorites")]
-        [Authorize(Roles = Roles.Student)]
+        // [Authorize(Roles = Roles.Student)]
+        // TODO: re-enable once frontend authorization is implemented
         public async Task<ActionResult<PageResult<CourseResponseDto>>> GetFavorites(int id)
         {
             return Ok(await studentService.GetFavorites(id));
@@ -86,7 +94,8 @@ namespace DalilAcademy.API.Controllers
 
         [HttpPost]
         [Route("{studentId:int}/favorites/{courseId:int}/update")]
-        [Authorize(Roles = Roles.Student)]
+        // [Authorize(Roles = Roles.Student)]
+        // TODO: re-enable once frontend authorization is implemented
         public async Task<ActionResult<PageResult<CourseResponseDto>>> UpdateFavorite(int studentId, int courseId, bool toAdd)
         {
             await studentService.UpdateFavorite(studentId, courseId, toAdd);
@@ -95,7 +104,8 @@ namespace DalilAcademy.API.Controllers
 
         [HttpPost]
         [Route("{id:int}/favorites/clear")]
-        [Authorize(Roles = Roles.Student)]
+        // [Authorize(Roles = Roles.Student)]
+        // TODO: re-enable once frontend authorization is implemented
         public async Task<ActionResult<PageResult<CourseResponseDto>>> ClearFavorites(int id)
         {
             await studentService.ClearFavorites(id);

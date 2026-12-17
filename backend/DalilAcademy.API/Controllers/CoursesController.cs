@@ -32,7 +32,8 @@ namespace DalilAcademy.API.Controllers
 
         [HttpGet]
         [Route("with-enrollments")]
-        [Authorize(Roles = Roles.Admin)]
+        // [Authorize(Roles = Roles.Admin)]
+        // TODO: re-enable once frontend authorization is implemented
         public async Task<ActionResult<List<CourseWithEnrollmentsDto>>> GetAllWithEnrollments()
         {
             return Ok(await courseService.GetAllWithEnrollmentsAsync());
@@ -40,7 +41,8 @@ namespace DalilAcademy.API.Controllers
 
         [HttpGet]
         [Route("{id:int}/students")]
-        [Authorize(Roles = $"{Roles.Admin},{Roles.Instructor}")]
+        // [Authorize(Roles = $"{Roles.Admin},{Roles.Instructor}")]
+        // TODO: re-enable once frontend authorization is implemented
         public async Task<ActionResult<List<StudentResponseDto>>> GetPaidStudents(int id)
         {
             return Ok(await courseService.GetPaidStudentsAsync(id));
@@ -126,7 +128,8 @@ namespace DalilAcademy.API.Controllers
 
         [HttpPut]
         [Route("{id:int}")]
-        [Authorize(Roles = Roles.Admin)]
+        // [Authorize(Roles = Roles.Admin)]
+        // TODO: re-enable once frontend authorization is implemented
         public async Task<ActionResult> Update(int id, UpdateCourseDto course)
         {
             await courseService.UpdateAsync(id, course);
@@ -135,7 +138,8 @@ namespace DalilAcademy.API.Controllers
 
         [HttpDelete]
         [Route("{id:int}")]
-        [Authorize(Roles = Roles.Admin)]
+        //[Authorize(Roles = Roles.Admin)]
+        // TODO: re-enable once frontend authorization is implemented
         public async Task<ActionResult> Delete(int id)
         {
             await courseService.DeleteAsync(id);

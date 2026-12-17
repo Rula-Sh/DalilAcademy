@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { CourseService } from '../../core/services/course-service';
 import { CourseDto } from '../../models/course-dto.model';
@@ -10,13 +10,22 @@ import { CourseDto } from '../../models/course-dto.model';
   styleUrl: './courses.css',
   templateUrl: './courses.html',
 })
-export class Courses implements OnInit {
+export class Courses implements OnInit, OnDestroy {
   private courseService = inject(CourseService);
   private router = inject(Router);
   courses = signal<CourseDto[]>([]);
+  private timer!: ReturnType<typeof setInterval>; // ReturnType<typeof setInterval> => infers the timer type from the return type of the setInterval function.
 
   ngOnInit(): void {
     this.loadCourses();
+    this.timer = setInterval(() => {
+      console.log('Courses component started running... ');
+    }, 1000);
+  }
+
+  ngOnDestroy(): void {
+    clearInterval(this.timer);
+    console.log('Courses component got destroyed');
   }
 
   loadCourses() {

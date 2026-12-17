@@ -14,18 +14,33 @@
     <div class="row">
       <div class="col-lg-8">
         <div class="contact-form-wrapper">
-          <form action="" method="">
+          <form #contactForm="ngForm" (ngSubmit)="send(contactForm)">
             <div class="row">
               <div class="col-md-6">
                 <div class="single-input">
                   <input
-                    appRestrictInput
                     type="text"
                     id="name"
                     name="name"
+                    [(ngModel)]="contact.name"
                     class="form-input"
                     placeholder="Name"
+                    #nameInput="ngModel"
+                    minlength="3"
+                    required
                   />
+                  <!-- its mandatory to have the name attribute added in the input alongside [(ngModel)] because angular uses it to register the control inside the form -->
+                  @if (nameInput.invalid && nameInput.touched) {
+                    @if (nameInput.hasError('required')) {
+                      <small class="text-danger">Name is required</small>
+                    } @else if (nameInput.hasError('minlength')) {
+                      <small class="text-danger">Name must be at least 3 characters</small>
+                    }
+                  }
+                  <!-- <p>Touched (entered the field): {{ nameInput.touched }}</p>
+                  <p>Untouched (did not enter the field): {{ nameInput.untouched }}</p>
+                  <p>Dirty (entered n left a val in the field): {{ nameInput.dirty }}</p>
+                  <p>Pristine (did not enter a val in the field): {{ nameInput.pristine }}</p> -->
                   <i class="lni lni-user"></i>
                 </div>
               </div>
@@ -36,9 +51,20 @@
                     type="email"
                     id="email"
                     name="email"
+                    [(ngModel)]="contact.email"
                     class="form-input"
                     placeholder="Email"
+                    required
+                    email
+                    #emailInput="ngModel"
                   />
+                  @if (emailInput.invalid && emailInput.touched) {
+                    @if (emailInput.hasError('required')) {
+                      <small class="text-danger">Email is required</small>
+                    } @else if (emailInput.hasError('email')) {
+                      <small class="text-danger">Please enter a valid email address</small>
+                    }
+                  }
                   <i class="lni lni-envelope"></i>
                 </div>
               </div>
@@ -49,6 +75,7 @@
                     type="tel"
                     id="number"
                     name="number"
+                    [(ngModel)]="contact.number"
                     class="form-input"
                     placeholder="Number"
                     maxlength="10"
@@ -63,9 +90,17 @@
                     type="text"
                     id="subject"
                     name="subject"
+                    [(ngModel)]="contact.subject"
                     class="form-input"
                     placeholder="Subject"
+                    required
+                    #subjectInput="ngModel"
                   />
+                  @if (subjectInput.invalid && subjectInput.touched) {
+                    @if (subjectInput.hasError('required')) {
+                      <small class="text-danger">Subject is required</small>
+                    }
+                  }
                   <i class="lni lni-text-format"></i>
                 </div>
               </div>
@@ -73,22 +108,34 @@
                 <div class="single-input">
                   <textarea
                     name="message"
+                    [(ngModel)]="contact.message"
                     id="message"
                     class="form-input"
                     placeholder="Message"
                     rows="6"
+                    required
+                    minlength="10"
+                    #messageInput="ngModel"
                   ></textarea>
+                  @if (messageInput.invalid && messageInput.touched) {
+                    @if (messageInput.hasError('required')) {
+                      <small class="text-danger">Message is required</small>
+                    } @else if (messageInput.hasError('minlength')) {
+                      <small class="text-danger">Message must be at least 10 characters</small>
+                    }
+                  }
                   <i class="lni lni-comments-alt"></i>
                 </div>
               </div>
               <div class="col-md-12">
                 <div class="form-button">
-                  <button type="submit" class="button">
+                  <button type="submit" class="button" [disabled]="contactForm.invalid">
                     <i class="lni lni-telegram-original"></i> Submit
                   </button>
                 </div>
               </div>
             </div>
+            <p>{{ contactForm.valid }}</p>
           </form>
         </div>
       </div>

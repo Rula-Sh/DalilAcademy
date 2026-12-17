@@ -1,0 +1,23 @@
+<div class="d-flex justify-content-between align-items-center mt-4">
+  <p class="mb-0 text-muted">Total students: {{ totalCount() }}</p>
+
+  <div class="d-flex align-items-center gap-3">
+    <button
+      class="btn btn-outline-primary"
+      (click)="onPrevPage()"
+      [disabled]="currentPage() <= 1 || isFetching()"
+    >
+      Previous
+    </button>
+
+    <span>Page {{ currentPage() }} of {{ totalPages() }}</span>
+
+    <button
+      class="btn btn-outline-primary"
+      (click)="onNextPage()"
+      [disabled]="currentPage() >= totalPages() || isFetching()"
+    >
+      Next
+    </button>
+  </div>
+</div>

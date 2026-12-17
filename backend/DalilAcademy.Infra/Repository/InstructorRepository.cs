@@ -12,7 +12,7 @@ namespace DalilAcademy.Infra.Repository
     {
         public async Task<List<InstructorResponseDto>> GetAllAsync()
         {
-            return await db.Instructors.Select(s => new InstructorResponseDto(s.Id, s.FullName, s.User.Email)).ToListAsync();
+            return await db.Instructors.Select(s => new InstructorResponseDto(s.Id, s.FullName, s.User.Email, s.Courses.Count())).ToListAsync();
         }
         public async Task<PageResult<InstructorResponseDto>> GetPageAsync(int page, int pageSize)
         {
@@ -21,7 +21,7 @@ namespace DalilAcademy.Infra.Repository
                 .OrderBy(c => c.Id)
                 .Skip((page - 1) * pageSize)
                 .Take(pageSize)
-                .Select(s => new InstructorResponseDto(s.Id, s.FullName, s.User.Email))
+                .Select(s => new InstructorResponseDto(s.Id, s.FullName, s.User.Email, s.Courses.Count()))
                 .ToListAsync();
             return new PageResult<InstructorResponseDto>(items, page, pageSize, count);
         }

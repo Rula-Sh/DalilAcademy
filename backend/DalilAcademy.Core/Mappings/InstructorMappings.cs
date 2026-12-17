@@ -7,7 +7,7 @@ namespace DalilAcademy.Core.Mappings
     {
         public static InstructorResponseDto ToDto(this Instructor Instructor)
         {
-            return new InstructorResponseDto(Instructor.Id, Instructor.FullName, Instructor.User.Email);
+            return new InstructorResponseDto(Instructor.Id, Instructor.FullName, Instructor.User.Email, Instructor.Courses.Count());
         }
         public static Instructor ToEntity(this CreateInstructorDto dto, User user)
         {

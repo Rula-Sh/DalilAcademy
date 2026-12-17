@@ -26,6 +26,7 @@
               }
             ],
             "styles": [
+              "src/material-theme.scss",
               "src/styles.css",
               "public/assets/css/bootstrap-5.0.0-beta1.min.css",
               "public/assets/css/LineIcons.2.0.css",

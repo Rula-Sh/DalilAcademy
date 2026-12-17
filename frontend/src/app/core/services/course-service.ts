@@ -3,6 +3,7 @@ import { inject, Service, signal } from '@angular/core';
 import { environment } from '../../../environments/environment';
 import { PaginatedResponse } from '../../models/paginated-response.model';
 import { CourseDto } from '../../models/course-dto.model';
+import { CreateCourseDto } from '../../models/create-course-dto.model';
 
 export interface Course {
   id: number;
@@ -28,5 +29,10 @@ export class CourseService {
         pageSize: pageSize,
       },
     });
+  }
+
+  createCourse(course: CreateCourseDto) {
+    // debugger;
+    return this.http.post<CourseDto>(this.baseUrl, course);
   }
 }

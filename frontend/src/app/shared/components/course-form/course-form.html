@@ -1,0 +1,55 @@
+<form [formGroup]="form" (ngSubmit)="createCourse()">
+  <div class="mb-3">
+    <label class="form-label">Title</label>
+    <input type="text" class="form-control" formControlName="title" />
+    @if (form.controls.title.invalid && form.controls.title.touched) {
+      @if (form.controls.title.hasError('required')) {
+        <small class="text-danger">Title is required</small>
+      } @else if (form.controls.title.hasError('minlength')) {
+        <small class="text-danger">Title must be at least 3 characters</small>
+      } @else if (form.controls.title.hasError('maxlength')) {
+        <small class="text-danger">Title cannot exceed 200 characters</small>
+      }
+    }
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Price</label>
+    <input type="number" class="form-control" formControlName="price" />
+    @if (form.controls.price.invalid && form.controls.price.touched) {
+      @if (form.controls.price.hasError('required')) {
+        <small class="text-danger">price is required</small>
+      } @else if (form.controls.price.hasError('min')) {
+        <small class="text-danger">price cannot be negative</small>
+      }
+    }
+  </div>
+
+  <div class="mb-3">
+    <label class="form-label">Instructor ID</label>
+    <input type="number" class="form-control" formControlName="instructorId" />
+    @if (form.controls.instructorId.invalid && form.controls.instructorId.touched) {
+      @if (form.controls.instructorId.hasError('required')) {
+        <small class="text-danger">InstructorId is required</small>
+      } @else if (form.controls.instructorId.hasError('min')) {
+        <small class="text-danger">Please select a valid instructor</small>
+      }
+    }
+  </div>
+  <!-- <button class="btn btn-primary" (click)="setDefaultValues()">Set Default Values</button>
+  <button class="btn btn-primary" (click)="patchPriceValue()">Patch Price Value</button>
+  <button class="btn btn-primary" (click)="resetFrom()">Reset</button>
+  <button type="submit" class="btn btn-primary" [disabled]="form.invalid">Save Course</button> -->
+  <button type="submit" class="btn btn-primary">Save Course</button>
+</form>
+<!-- <pre>{{ form.value | json }}</pre>
+<pre>Form Valid:{{ form.valid }}</pre>
+<pre>Title Error:{{ form.controls.title.errors | json }}</pre> -->
+
+<!-- <button type="button" class="btn btn-primary" (click)="disableInstructor()">
+  Disable instructor field
+</button>
+<! -- lists enabled fields -- >
+<pre>{{ form.value | json }}</pre>
+<! -- lists all fields -- >
+<pre>{{ form.getRawValue() | json }}</pre> -->

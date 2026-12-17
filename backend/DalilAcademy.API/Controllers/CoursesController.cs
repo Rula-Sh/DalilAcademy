@@ -8,7 +8,8 @@ namespace DalilAcademy.API.Controllers
 {
     [Route("api/[controller]")] // Route attribute
     [ApiController] // marks the class as an API controller (adds helpful API defaults, like returning 400 errors automatically when input is invalid)
-    [Authorize]
+    //[Authorize]
+    // TODO: re-enable once frontend authorization is implemented
     public class CoursesController(ICourseService courseService) : ControllerBase // Primary Contstructor 
     {
         [HttpGet]
@@ -103,7 +104,8 @@ namespace DalilAcademy.API.Controllers
         }
 
         [HttpPost]
-        [Authorize(Roles = Roles.Admin)]
+        //[Authorize(Roles = Roles.Admin)]
+        // TODO: re-enable once frontend authorization is implemented
         public async Task<ActionResult<CourseResponseDto>> Create(CreateCourseDto dto)
         {
             //try

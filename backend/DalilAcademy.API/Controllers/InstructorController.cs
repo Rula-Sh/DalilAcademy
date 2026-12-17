@@ -8,7 +8,8 @@ namespace DalilAcademy.API.Controllers
 {
     [ApiController]
     [Route("api/[controller]")]
-    [Authorize(Roles = Roles.Admin)]
+    //[Authorize(Roles = Roles.Admin)]
+    // TODO: re-enable once frontend authorization is implemented
     public class InstructorsController(IInstructorService InstructorService, IAuthService authService) : ControllerBase
     {
         [HttpGet]

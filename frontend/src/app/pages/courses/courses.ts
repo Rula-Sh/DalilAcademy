@@ -3,9 +3,10 @@ import { Component, inject, OnDestroy, OnInit, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { CourseService } from '../../core/services/course-service';
 import { CourseDto } from '../../models/course-dto.model';
+import { CourseCard } from '../../shared/components/course-card/course-card';
 
 @Component({
-  imports: [CommonModule], // CommonModule bundles pipes + directives. Prefer importing specific standalone pipes/directives to stay consistent with the standalone components approach.
+  imports: [CommonModule, CourseCard], // CommonModule bundles pipes + directives. Prefer importing specific standalone pipes/directives to stay consistent with the standalone components approach.
   selector: 'app-courses',
   styleUrl: './courses.css',
   templateUrl: './courses.html',

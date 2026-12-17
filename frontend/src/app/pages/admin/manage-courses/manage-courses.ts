@@ -1,9 +1,10 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { CourseService } from '../../../core/services/course-service';
 import { CourseDto } from '../../../models/course-dto.model';
+import { SectionCard } from '../../../shared/components/section-card/section-card';
 
 @Component({
-  imports: [],
+  imports: [SectionCard],
   selector: 'app-manage-courses',
   styleUrl: './manage-courses.css',
   templateUrl: './manage-courses.html',

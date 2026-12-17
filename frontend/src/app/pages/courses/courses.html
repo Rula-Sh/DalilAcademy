@@ -3,31 +3,11 @@
     <div class="row">
       @for (course of courses(); track course.id) {
         <div class="col-lg-4 col-md-6">
-          <div class="single-feature wow fadeInUp" data-wow-delay=".2s">
-            <div class="icon">
-              <i class="lni lni-vector"></i>
-              <svg
-                width="110"
-                height="72"
-                viewBox="0 0 110 72"
-                fill="none"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  d="M110 54.7589C110 85.0014 85.3757 66.2583 55 66.2583C24.6243 66.2583 0 85.0014 0 54.7589C0 24.5164 24.6243 0 55 0C85.3757 0 110 24.5164 110 54.7589Z"
-                  fill="#EBF4FF"
-                />
-              </svg>
-            </div>
-            <div class="content">
-              <h5>{{ course.title }}</h5>
-              <p>Instructor: {{ course.instructorName }}</p>
-              <p>{{ course.price | currency: 'USD' : 'symbol' : '1.2-2' }}</p>
-              <button class="btn btn-primary" (click)="gotToCrouseDetails(course.id)">
-                View Details
-              </button>
-            </div>
-          </div>
+          <app-course-card
+            [course]="course"
+            showPrice="true"
+            (viewDetails)="gotToCrouseDetails($event)"
+          />
         </div>
       } @empty {
         <p>No courses available yet!</p>

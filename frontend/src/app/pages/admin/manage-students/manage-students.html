@@ -1,1 +1,86 @@
 <h4>Manage Students</h4>
+@if (loading()) {
+  <div class="text-center my-4">
+    <div class="spinner-border" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+    <p class="mt-2">Loading Students...</p>
+  </div>
+}
+
+@if (error()) {
+  <div class="alert alert-danger">{{ error() }}</div>
+}
+<div class="card w-100">
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table align-middle text-nowrap mb-0">
+        <thead>
+          <tr class="text-muted fw-semibold">
+            <th scope="col" class="ps-0">student Name</th>
+            <th scope="col">Email</th>
+            <th scope="col">level</th>
+          </tr>
+        </thead>
+        <tbody class="border-top">
+          @for (student of students(); track student.id) {
+            <tr>
+              <td class="ps-0">
+                <div class="d-flex align-items-center">
+                  <div>
+                    <h6 class="fw-semibold mb-1">{{ student.fullName }}</h6>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <p class="fs-2 mb-0 text-muted">{{ student.email }}</p>
+              </td>
+              <td>
+                <p class="mb-0 fs-3">{{ student.level }}</p>
+                <!-- <span class="badge fw-semibold py-1 w-85 bg-primary-subtle text-primary">Low</span> -->
+              </td>
+            </tr>
+          } @empty {
+            @if (!loading()) {
+              <tr class="bg-danger">
+                <td class="text-center" colspan="3">No Students Found</td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+
+      <app-pagination
+        [totalCount]="totalCount()"
+        [totalPages]="totalPages()"
+        [currentPage]="currentPage()"
+        [isFetching]="isFetching()"
+        (prevPage)="prevPage()"
+        (nextPage)="nextPage()"
+      />
+      <!-- <div class="d-flex justify-content-between align-items-center mt-4">
+        <p class="mb-0 text-muted">Total students: {{ totalCount() }}</p>
+
+        <div class="d-flex align-items-center gap-3">
+          <button
+            class="btn btn-outline-primary"
+            (click)="prevPage()"
+            [disabled]="currentPage() <= 1 || isFetching()"
+          >
+            Previous
+          </button>
+
+          <span>Page {{ currentPage() }} of {{ totalPages() }}</span>
+
+          <button
+            class="btn btn-outline-primary"
+            (click)="nextPage()"
+            [disabled]="currentPage() >= totalPages() || isFetching()"
+          >
+            Next
+          </button>
+        </div>
+      </div> -->
+    </div>
+  </div>
+</div>

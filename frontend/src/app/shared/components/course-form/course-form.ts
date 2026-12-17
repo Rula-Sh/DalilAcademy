@@ -1,33 +1,72 @@
 // import { JsonPipe } from '@angular/common';
-import { Component } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { Component, inject, OnInit, signal } from '@angular/core';
+import {
+  FormBuilder,
+  // FormControl,
+  // FormGroup,
+  ReactiveFormsModule,
+  Validators,
+} from '@angular/forms';
+import { englishOnly } from '../validators/english-only';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDialogModule } from '@angular/material/dialog';
+import { InstructorService } from '../../../core/services/instructor-service';
+import { InstructorDto } from '../../../models/instructor-dto.model';
+import { MatSelectModule } from '@angular/material/select';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { CreateCourseDto } from '../../../models/create-course-dto.model';
+import { CourseService } from '../../../core/services/course-service';
 
 @Component({
-  imports: [ReactiveFormsModule, /*JsonPipe*/],
+  imports: [
+    ReactiveFormsModule /*JsonPipe*/,
+    MatButtonModule,
+    MatDialogModule,
+    MatFormFieldModule,
+    MatSelectModule,
+  ],
   selector: 'app-course-form',
   styleUrl: './course-form.css',
   templateUrl: './course-form.html',
 })
-export class CourseForm {
-  form = new FormGroup({
-    title: new FormControl('', {
-      nonNullable: true,
-      validators: [Validators.required, Validators.minLength(3), Validators.maxLength(200)],
-    }),
-    price: new FormControl(0, {
-      nonNullable: true,
-      validators: [Validators.required, Validators.min(0), Validators.max(9999)],
-    }),
-    instructorId: new FormControl(0, {
-      nonNullable: true,
-      validators: [Validators.required, Validators.min(1)],
-    }),
+export class CourseForm implements OnInit {
+  private instructorService = inject(InstructorService);
+  private courseService = inject(CourseService);
+  ngOnInit(): void {
+    this.loadInstructors();
+  }
+
+  // form = new FormGroup({
+  //   title: new FormControl('', {
+  //     nonNullable: true,
+  //     validators: [Validators.required, Validators.minLength(3), Validators.maxLength(200)],
+  //   }),
+  //   price: new FormControl(0, {
+  //     nonNullable: true,
+  //     validators: [Validators.required, Validators.min(0), Validators.max(9999)],
+  //   }),
+  //   instructorId: new FormControl(0, {
+  //     nonNullable: true,
+  //     validators: [Validators.required, Validators.min(1)],
+  //   }),
+  // });
+
+  private fb = inject(FormBuilder);
+  form = this.fb.nonNullable.group({
+    title: [
+      '',
+      [Validators.required, Validators.minLength(3), Validators.maxLength(200), englishOnly()],
+    ],
+    price: [0, [Validators.required, Validators.min(0), Validators.max(9999)]],
+    capacity: [0, [Validators.required, Validators.min(15), Validators.max(5000)]],
+    instructorId: [0, [Validators.required, Validators.min(1)]],
   });
 
   setDefaultValues(): void {
     this.form.setValue({
       title: 'Angular Course',
       price: 100,
+      capacity: 15,
       instructorId: 1,
     });
   }
@@ -49,9 +88,42 @@ export class CourseForm {
     }
 
     console.log(this.form.value);
+
+    const formValue = this.form.getRawValue();
+    const course: CreateCourseDto = {
+      title: formValue.title,
+      price: formValue.price,
+      capacity: formValue.capacity,
+      instructorId: formValue.instructorId,
+    };
+
+    // debugger;
+
+    this.courseService.createCourse(course).subscribe({
+      next: (value) => {
+        console.log(` '${course.title}' course has been created.`);
+      },
+      error: (error) => {
+        console.log(error);
+      },
+    });
   }
 
   disableInstructor(): void {
     this.form.controls.instructorId.disable();
   }
+
+  instructors = signal<InstructorDto[]>([]);
+  loadInstructors() {
+    this.instructorService.getAllInstructors().subscribe({
+      next: (response) => {
+        this.instructors.set(response.items);
+      },
+      error: (error) => {
+        console.log(error);
+      },
+    });
+  }
+
+  // Request Paload => create Course DTO
 }

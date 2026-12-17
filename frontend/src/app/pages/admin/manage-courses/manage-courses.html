@@ -4,7 +4,9 @@
     <div class="table-responsive">
       <app-section-card heading="Manage Courses">
         <p>Welcome to Courses Management</p>
-        <button>Add Course</button>
+        <button matButton (click)="openDialog()">
+          <i class="bi bi-plus"></i>Add Course
+        </button>
       </app-section-card>
       <table class="table align-middle text-nowrap mb-0">
         <thead>
@@ -62,5 +64,3 @@
     </div>
   </div>
 </div>
-
-<app-course-form></app-course-form>

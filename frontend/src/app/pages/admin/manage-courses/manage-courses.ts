@@ -3,9 +3,11 @@ import { CourseService } from '../../../core/services/course-service';
 import { CourseDto } from '../../../models/course-dto.model';
 import { SectionCard } from '../../../shared/components/section-card/section-card';
 import { CourseForm } from '../../../shared/components/course-form/course-form';
+import { MatButtonModule } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
 
 @Component({
-  imports: [SectionCard, CourseForm],
+  imports: [SectionCard, CourseForm, MatButtonModule],
   selector: 'app-manage-courses',
   styleUrl: './manage-courses.css',
   templateUrl: './manage-courses.html',
@@ -21,6 +23,7 @@ export class ManageCourses implements OnInit {
   pageSize = signal(5);
   totalCount = signal(0);
   totalPages = signal(0);
+  readonly dialog = inject(MatDialog);
 
   loadCourses() {
     this.courseService.getAllCourses(this.currentPage(), this.pageSize()).subscribe({
@@ -49,5 +52,12 @@ export class ManageCourses implements OnInit {
       this.currentPage.update((page) => page - 1);
       this.loadCourses();
     }
+  }
+
+  openDialog() {
+    const dialogRef = this.dialog.open(CourseForm, {
+      width: '550px',
+      maxWidth: '95vs',
+    });
   }
 }

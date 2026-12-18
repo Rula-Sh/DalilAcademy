@@ -75,13 +75,14 @@ namespace DalilAcademy.Infra.Service
 
             var course = await courseRepository.GetByIdAsync(id) ?? throw new NotFoundException($"Course with ID {id} was not found");
 
+            var oldImage = course.ImageUrl;
             course.Title = input.Title;
             course.Price = input.Price!.Value;
+            course.Capacity = input.Capacity;
             course.ImageUrl = input.ImageUrl;
 
             await courseRepository.UpdateAsync(course);
 
-            var oldImage = course.ImageUrl;
             if (oldImage != input.ImageUrl)
                 images.DeleteCourseImage(oldImage);
         }

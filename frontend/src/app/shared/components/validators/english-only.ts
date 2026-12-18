@@ -5,7 +5,7 @@ export function englishOnly(): ValidatorFn {
     const value = control.value;
     if (!value) return null;
 
-    const isValid = /^[a-zA-Z0-9]+$/.test(value);
+    const isValid = /^[a-zA-Z0-9 ]+$/.test(value);
 
     return isValid ? null : { englishOnly: true };
   };

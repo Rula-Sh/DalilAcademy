@@ -5,6 +5,10 @@ import { SectionCard } from '../../../shared/components/section-card/section-car
 import { CourseForm } from '../../../shared/components/course-form/course-form';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog, MatDialogContent, MatDialogModule } from '@angular/material/dialog';
+import {
+  ConfirmationDialog,
+  Targets,
+} from '../../../shared/components/confirmation-dialog/confirmation-dialog';
 
 @Component({
   imports: [SectionCard, CourseForm, MatButtonModule, MatDialogContent, MatDialogModule],
@@ -73,6 +77,21 @@ export class ManageCourses implements OnInit {
       data: {
         mode: 'edit',
         id: id,
+      },
+    });
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) this.loadCourses();
+    });
+  }
+  openDeleteDialog(course: CourseDto) {
+    const dialogRef = this.dialog.open(ConfirmationDialog, {
+      width: '550px',
+      maxWidth: '95vw',
+      data: {
+        mode: 'delete',
+        id: course.id,
+        target: Targets.Course,
+        nameOrTitle: course.title,
       },
     });
     dialogRef.afterClosed().subscribe((result) => {

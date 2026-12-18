@@ -1,0 +1,22 @@
+<h2 mat-dialog-title>Delete {{ Targets[data.target] }}?</h2>
+<mat-dialog-content class="mat-typography">
+  @switch (data.target) {
+    @case (Targets.User) {
+      <p>Are you sure you want to disable {{ data.nameOrTitle }} account?</p>
+    }
+    @case (Targets.Course) {
+      <p>Are you sure you want to delete '{{ data.nameOrTitle }}' course?</p>
+    }
+    @case (Targets.Enrollement) {
+      <p>Are you sure you want to cancel this enrollment?</p>
+    }
+    @default {
+      <p>Are you sure you want to proceed?</p>
+    }
+  }
+
+  <mat-dialog-actions align="end">
+    <button matButton (click)="cancel()">No</button>
+    <button matButton (click)="confirm()">Yes</button>
+  </mat-dialog-actions>
+</mat-dialog-content>

@@ -7,7 +7,7 @@ import { StudentDto } from '../../models/student-dto.model';
 @Service()
 export class StudentService {
   private http = inject(HttpClient);
-  private readonly baseUrl = `${environment.apiUrl}/Students432`;
+  private readonly baseUrl = `${environment.apiUrl}/Students`;
 
   getAllStudents(page: number = 1, pageSize: number = 10) {
     return this.http.get<PaginatedResponse<StudentDto>>(this.baseUrl, {

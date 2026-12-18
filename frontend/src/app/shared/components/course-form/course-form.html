@@ -1,4 +1,4 @@
-<h2 mat-dialog-title>Add New Course</h2>
+<h2 mat-dialog-title>{{ isEdit ? 'Edit Course' : 'Add New Course' }}</h2>
 <mat-dialog-content class="mat-typography">
   <form [formGroup]="form" (ngSubmit)="createCourse()">
     <div class="mb-3">
@@ -25,6 +25,8 @@
           <small class="text-danger">Price is required</small>
         } @else if (form.controls.price.hasError('min')) {
           <small class="text-danger">Price cannot be negative</small>
+        } @else if (form.controls.price.hasError('max')) {
+          <small class="text-danger">Price must be below 10000.00</small>
         }
       }
     </div>
@@ -36,18 +38,22 @@
           <small class="text-danger">Capacity is required</small>
         } @else if (form.controls.capacity.hasError('min')) {
           <small class="text-danger">Capacity must be 15 or more</small>
+        } @else if (form.controls.capacity.hasError('max')) {
+          <small class="text-danger">Capacity must be below 10000</small>
         }
       }
     </div>
-    <mat-form-field>
-      <mat-label>instructor</mat-label>
-      <mat-select formControlName="instructorId">
-        @for (instructor of instructors(); track instructor.id) {
-          <mat-option [value]="instructor.id">{{ instructor.fullName }}</mat-option>
-        }
-      </mat-select>
-      <mat-error class="text-danger"><small>Instructor is required</small></mat-error>
-    </mat-form-field>
+    @if (!isEdit) {
+      <mat-form-field>
+        <mat-label>instructor</mat-label>
+        <mat-select formControlName="instructorId">
+          @for (instructor of instructors(); track instructor.id) {
+            <mat-option [value]="instructor.id">{{ instructor.fullName }}</mat-option>
+          }
+        </mat-select>
+        <mat-error class="text-danger"><small>Instructor is required</small></mat-error>
+      </mat-form-field>
+    }
 
     <!-- <button class="btn btn-primary" (click)="setDefaultValues()">Set Default Values</button>
   <button class="btn btn-primary" (click)="patchPriceValue()">Patch Price Value</button>
@@ -57,7 +63,7 @@
 
     <mat-dialog-actions align="end">
       <button matButton mat-dialog-close>Cancel</button>
-      <button type="submit" matButton>Save Course</button>
+      <button type="submit" matButton>{{ isEdit ? 'Update' : 'Save' }} Course</button>
     </mat-dialog-actions>
   </form>
   <!-- <pre>{{ form.value | json }}</pre>

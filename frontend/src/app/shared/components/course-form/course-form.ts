@@ -9,13 +9,14 @@ import {
 } from '@angular/forms';
 import { englishOnly } from '../validators/english-only';
 import { MatButtonModule } from '@angular/material/button';
-import { MatDialogModule } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { InstructorService } from '../../../core/services/instructor-service';
 import { InstructorDto } from '../../../models/instructor-dto.model';
 import { MatSelectModule } from '@angular/material/select';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { CreateCourseDto } from '../../../models/create-course-dto.model';
 import { CourseService } from '../../../core/services/course-service';
+import { UpdateCourseDto } from '../../../models/update-course-dto.model';
 
 @Component({
   imports: [
@@ -30,10 +31,18 @@ import { CourseService } from '../../../core/services/course-service';
   templateUrl: './course-form.html',
 })
 export class CourseForm implements OnInit {
+  private dialogRef = inject(MatDialogRef<CourseForm>);
   private instructorService = inject(InstructorService);
   private courseService = inject(CourseService);
+
   ngOnInit(): void {
-    this.loadInstructors();
+    if (this.isEdit) {
+      this.form.controls.instructorId.disable();
+
+      if (this.data.id != undefined) this.loadCourse(this.data.id);
+    } else {
+      this.loadInstructors();
+    }
   }
 
   // form = new FormGroup({
@@ -57,10 +66,27 @@ export class CourseForm implements OnInit {
       '',
       [Validators.required, Validators.minLength(3), Validators.maxLength(200), englishOnly()],
     ],
-    price: [0, [Validators.required, Validators.min(0), Validators.max(9999)]],
-    capacity: [0, [Validators.required, Validators.min(15), Validators.max(5000)]],
+    price: [0, [Validators.required, Validators.min(0), Validators.max(9999.99)]],
+    capacity: [0, [Validators.required, Validators.min(15), Validators.max(9999)]],
     instructorId: [0, [Validators.required, Validators.min(1)]],
+    imageUrl: ['', [Validators.maxLength(500)]],
   });
+
+  loadCourse(id: number) {
+    this.courseService.getCourseById(id).subscribe({
+      next: (response) => {
+        this.form.patchValue({
+          title: response.title,
+          price: response.price,
+          capacity: response.capacity,
+          imageUrl: response.imageUrl,
+        });
+      },
+      error: (error) => {
+        console.log(error);
+      },
+    });
+  }
 
   setDefaultValues(): void {
     this.form.setValue({
@@ -68,6 +94,7 @@ export class CourseForm implements OnInit {
       price: 100,
       capacity: 15,
       instructorId: 1,
+      imageUrl: '',
     });
   }
 
@@ -90,23 +117,43 @@ export class CourseForm implements OnInit {
     console.log(this.form.value);
 
     const formValue = this.form.getRawValue();
-    const course: CreateCourseDto = {
-      title: formValue.title,
-      price: formValue.price,
-      capacity: formValue.capacity,
-      instructorId: formValue.instructorId,
-    };
+    if (this.isEdit) {
+      const course: UpdateCourseDto = {
+        title: formValue.title,
+        price: formValue.price,
+        capacity: formValue.capacity,
+        imageUrl: formValue.imageUrl,
+      };
+      if (this.data.id == undefined) return;
+      this.courseService.updateCourse(this.data.id, course).subscribe({
+        next: () => {
+          console.log(`Course Updated Successfully.`);
+          this.dialogRef.close(true);
+        },
+        error: (error) => {
+          console.log(error);
+        },
+      });
+    } else {
+      const course: CreateCourseDto = {
+        title: formValue.title,
+        price: formValue.price,
+        capacity: formValue.capacity,
+        instructorId: formValue.instructorId,
+      };
 
-    // debugger;
+      // debugger;
 
-    this.courseService.createCourse(course).subscribe({
-      next: (value) => {
-        console.log(` '${course.title}' course has been created.`);
-      },
-      error: (error) => {
-        console.log(error);
-      },
-    });
+      this.courseService.createCourse(course).subscribe({
+        next: (response) => {
+          console.log(`'${response.title}' course has been created.`);
+          this.dialogRef.close(true);
+        },
+        error: (error) => {
+          console.log(error);
+        },
+      });
+    }
   }
 
   disableInstructor(): void {
@@ -125,5 +172,9 @@ export class CourseForm implements OnInit {
     });
   }
 
-  // Request Paload => create Course DTO
+  data = inject<{
+    mode: 'create' | 'edit';
+    id?: number;
+  }>(MAT_DIALOG_DATA);
+  isEdit = this.data.mode == 'edit';
 }

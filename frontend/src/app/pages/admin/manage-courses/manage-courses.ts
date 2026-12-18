@@ -1,13 +1,13 @@
-import { Component, inject, OnInit, signal } from '@angular/core';
+import { Component, inject, OnInit, signal, TemplateRef } from '@angular/core';
 import { CourseService } from '../../../core/services/course-service';
 import { CourseDto } from '../../../models/course-dto.model';
 import { SectionCard } from '../../../shared/components/section-card/section-card';
 import { CourseForm } from '../../../shared/components/course-form/course-form';
 import { MatButtonModule } from '@angular/material/button';
-import { MatDialog } from '@angular/material/dialog';
+import { MatDialog, MatDialogContent, MatDialogModule } from '@angular/material/dialog';
 
 @Component({
-  imports: [SectionCard, CourseForm, MatButtonModule],
+  imports: [SectionCard, CourseForm, MatButtonModule, MatDialogContent, MatDialogModule],
   selector: 'app-manage-courses',
   styleUrl: './manage-courses.css',
   templateUrl: './manage-courses.html',
@@ -54,10 +54,52 @@ export class ManageCourses implements OnInit {
     }
   }
 
-  openDialog() {
+  openCreateDialog() {
     const dialogRef = this.dialog.open(CourseForm, {
       width: '550px',
-      maxWidth: '95vs',
+      maxWidth: '95vw',
+      data: {
+        mode: 'create',
+      },
+    });
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) this.loadCourses();
+    });
+  }
+  openUpdateDialog(id: number) {
+    const dialogRef = this.dialog.open(CourseForm, {
+      width: '550px',
+      maxWidth: '95vw',
+      data: {
+        mode: 'edit',
+        id: id,
+      },
+    });
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) this.loadCourses();
+    });
+  }
+
+  confirmDeleteDialog(id: number, template: TemplateRef<any>) {
+    const dialogRef = this.dialog.open(template, {
+      width: '400px',
+      maxWidth: '85vw',
+    });
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) {
+        this.deleteCourse(id);
+      }
+    });
+  }
+  deleteCourse(id: number) {
+    this.courseService.deleteCourse(id).subscribe({
+      next: () => {
+        console.log('Course Deleted Successfully.');
+        this.loadCourses();
+      },
+      error: (error) => {
+        console.log(error);
+      },
     });
   }
 }

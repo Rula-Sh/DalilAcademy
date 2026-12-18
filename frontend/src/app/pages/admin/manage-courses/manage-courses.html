@@ -4,9 +4,7 @@
     <div class="table-responsive">
       <app-section-card heading="Manage Courses">
         <p>Welcome to Courses Management</p>
-        <button matButton (click)="openDialog()">
-          <i class="bi bi-plus"></i>Add Course
-        </button>
+        <button matButton (click)="openCreateDialog()"><i class="bi bi-plus"></i>Add Course</button>
       </app-section-card>
       <table class="table align-middle text-nowrap mb-0">
         <thead>
@@ -15,6 +13,7 @@
             <th scope="col">Price</th>
             <th scope="col">Capacity</th>
             <th scope="col">Instructor Name</th>
+            <th scope="col">Actions</th>
           </tr>
         </thead>
         <tbody class="border-top">
@@ -35,7 +34,17 @@
               </td>
               <td>
                 <p class="mb-0 fs-3">{{ course.instructorName }}</p>
-                <!-- <span class="badge fw-semibold py-1 w-85 bg-primary-subtle text-primary">Low</span> -->
+              </td>
+              <td>
+                <button class="btn btn-outline-primary" (click)="openUpdateDialog(course.id)">
+                  Edit
+                </button>
+                <button
+                  class="btn btn-outline-danger"
+                  (click)="confirmDeleteDialog(course.id, deleteDialog)"
+                >
+                  Delete
+                </button>
               </td>
             </tr>
           }
@@ -68,3 +77,14 @@
     </div>
   </div>
 </div>
+
+<ng-template #deleteDialog>
+  <h2 mat-dialog-title>Delete Course</h2>
+  <mat-dialog-content>
+    <p>Are you sure you want to delete this course?</p>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button matButton mat-dialog-close>Cancel</button>
+    <button matButton [mat-dialog-close]="true">Delete</button>
+  </mat-dialog-actions>
+</ng-template>

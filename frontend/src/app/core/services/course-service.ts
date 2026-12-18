@@ -4,6 +4,7 @@ import { environment } from '../../../environments/environment';
 import { PaginatedResponse } from '../../models/paginated-response.model';
 import { CourseDto } from '../../models/course-dto.model';
 import { CreateCourseDto } from '../../models/create-course-dto.model';
+import { UpdateCourseDto } from '../../models/update-course-dto.model';
 
 export interface Course {
   id: number;
@@ -34,5 +35,17 @@ export class CourseService {
   createCourse(course: CreateCourseDto) {
     // debugger;
     return this.http.post<CourseDto>(this.baseUrl, course);
+  }
+
+  getCourseById(id: number) {
+    return this.http.get<CourseDto>(`${this.baseUrl}/${id}`);
+  }
+
+  updateCourse(id: number, course: UpdateCourseDto) {
+    return this.http.put<void>(`${this.baseUrl}/${id}`, course);
+  }
+
+  deleteCourse(id: number) {
+    return this.http.delete<void>(`${this.baseUrl}/${id}`);
   }
 }

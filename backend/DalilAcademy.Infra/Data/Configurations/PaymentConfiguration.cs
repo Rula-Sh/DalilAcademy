@@ -16,7 +16,7 @@ namespace DalilAcademy.Infra.Data.Configurations
                 .HasForeignKey(p => p.EnrollmentId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            builder.Property(p => p.Amount).IsRequired().HasPrecision(10, 2);
+            builder.Property(p => p.Amount).IsRequired().HasPrecision(6, 2);
 
             builder.Property(p => p.Currency).IsRequired().HasDefaultValue("USD");
 

@@ -15,7 +15,7 @@ namespace DalilAcademy.Infra.Data.Configurations
             builder.Property(c => c.Title).IsRequired().HasMaxLength(200);
             builder.HasIndex(c => c.Title).IsUnique();
 
-            builder.Property(c => c.Price).HasPrecision(10, 2);
+            builder.Property(c => c.Price).HasPrecision(6, 2);
 
             builder.Property(c => c.Capacity).HasDefaultValue(15);
             builder.ToTable(e => e.HasCheckConstraint("CK_Capacity_Range", "\"Capacity\" >= 15 AND \"Capacity\" <= 9999"));

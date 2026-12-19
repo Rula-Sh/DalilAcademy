@@ -4,5 +4,5 @@ export interface CourseDto {
   price: number;
   capacity: number;
   instructorName: string;
-  imageUrl?: string;
+  imageUrl: string | null;
 }

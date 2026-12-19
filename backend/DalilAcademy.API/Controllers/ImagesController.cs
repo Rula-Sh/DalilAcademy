@@ -7,7 +7,8 @@ namespace DalilAcademy.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize]
+    //[Authorize]
+    // TODO: re-enable once frontend authorization is implemented
     public class ImagesController(IImageService images) : ControllerBase
     {
         [HttpPost]
